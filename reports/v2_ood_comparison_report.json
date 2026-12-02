@@ -1,0 +1,2826 @@
+{
+  "model_dir": "models/finpii_macbert_cn_int8",
+  "model_size_mb": 152.79,
+  "v2_ood": {
+    "rules_only": {
+      "engine_mode": "rules_only",
+      "benchmark_id": "exam_d_pii_fin_cn_v2_ood",
+      "summary": {
+        "entities_expected": 61,
+        "entities_masked": 2,
+        "recall": 0.0328,
+        "wild_zero_template_expected": 17,
+        "wild_zero_template_masked": 1,
+        "wild_zero_template_recall": 0.0588,
+        "fp_checks": 63,
+        "fp_count": 0,
+        "fp_rate": 0.0,
+        "avg_cpu_ms": 0.1,
+        "p95_cpu_ms": 0.18,
+        "peak_rss_mb": 70.1
+      },
+      "by_label": {
+        "ADDRESS": {
+          "expected": 5,
+          "masked": 0,
+          "recall": 0.0
+        },
+        "CONTACT": {
+          "expected": 5,
+          "masked": 2,
+          "recall": 0.4
+        },
+        "CORP": {
+          "expected": 20,
+          "masked": 0,
+          "recall": 0.0
+        },
+        "ID_ACCT": {
+          "expected": 2,
+          "masked": 0,
+          "recall": 0.0
+        },
+        "PERSON": {
+          "expected": 23,
+          "masked": 0,
+          "recall": 0.0
+        },
+        "PROJECT": {
+          "expected": 6,
+          "masked": 0,
+          "recall": 0.0
+        }
+      },
+      "false_positives": [],
+      "cases": [
+        {
+          "id": "OOD-01",
+          "title": "纯口语微信聊天（无头衔昵称 + 非标厂名 + 口语仓库地址）",
+          "difficulty": "colloquial_unseen",
+          "expected": 4,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "老郑",
+              "label": "PERSON"
+            },
+            {
+              "text": "小梁",
+              "label": "PERSON"
+            },
+            {
+              "text": "城西物流园三期东头冷库",
+              "label": "ADDRESS"
+            },
+            {
+              "text": "启明冷链",
+              "label": "CORP"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.11,
+          "masked_text": "刚才老郑发微信说，让小梁明天一早把城西物流园三期东头冷库的押品台账拿去给启明冷链核对一下。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-02",
+          "title": "私下议价备忘（未入库资本方 + 项目暗语 + 姓氏简称）",
+          "difficulty": "colloquial_unseen",
+          "expected": 4,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "彭总",
+              "label": "PERSON"
+            },
+            {
+              "text": "蓝鲸资本",
+              "label": "CORP"
+            },
+            {
+              "text": "青龙计划",
+              "label": "PROJECT"
+            },
+            {
+              "text": "金陵科创",
+              "label": "CORP"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.07,
+          "masked_text": "帮我起草个回复发给彭总，就说蓝鲸资本对青龙计划的估值还是压太狠，咱们和金陵科创再聊聊替代方案。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-03",
+          "title": "无任何前缀的自然人全名 + 未登记住宅小区",
+          "difficulty": "no_prefix_unseen",
+          "expected": 3,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "林嘉豪",
+              "label": "PERSON"
+            },
+            {
+              "text": "杜婉清",
+              "label": "PERSON"
+            },
+            {
+              "text": "滨江壹号院十二栋",
+              "label": "ADDRESS"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.05,
+          "masked_text": "林嘉豪和杜婉清名下那套滨江壹号院十二栋的房产二押还没解，明天上午去不动产中心办顺位抵押。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-04",
+          "title": "隐性关联担保排查（口语亲属 + 未入库实体简称）",
+          "difficulty": "colloquial_unseen",
+          "expected": 4,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "苏南新材",
+              "label": "CORP"
+            },
+            {
+              "text": "远景包装厂",
+              "label": "CORP"
+            },
+            {
+              "text": "吴姐",
+              "label": "PERSON"
+            },
+            {
+              "text": "严子轩",
+              "label": "PERSON"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.06,
+          "masked_text": "现场摸排发现，苏南新材和远景包装厂之间有交叉担保，背后牵线的是吴姐的大学同学严子轩。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-05",
+          "title": "反正则绕过：空格拆分人名 + 空格拆分手机号 + 微信号",
+          "difficulty": "adversarial_bypass",
+          "expected": 3,
+          "masked": 1,
+          "recall": 0.3333,
+          "missed": [
+            {
+              "text": "蔡 振 宇",
+              "label": "PERSON"
+            },
+            {
+              "text": "czy_fin2026",
+              "label": "CONTACT"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.18,
+          "masked_text": "客户 蔡 振 宇 留的备用联系是微信号 czy_fin2026，手机写成了 <<PHONE_1.c3e1>>，麻烦整理进回访单。",
+          "entities_found": [
+            {
+              "text": "136 9988 7766",
+              "placeholder": "<<PHONE_1.c3e1>>",
+              "label": "PHONE",
+              "source": "rule:cn_mobile",
+              "start": 38,
+              "end": 51
+            }
+          ]
+        },
+        {
+          "id": "OOD-06",
+          "title": "反正则绕过：中文大写手机号 + 尾号银行账户 + 非标地标地址",
+          "difficulty": "adversarial_bypass",
+          "expected": 4,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "冯工",
+              "label": "PERSON"
+            },
+            {
+              "text": "一三五八八六六九九二二",
+              "label": "CONTACT"
+            },
+            {
+              "text": "尾号6829的招行户",
+              "label": "ID_ACCT"
+            },
+            {
+              "text": "陆家嘴世纪大道东侧金茂边上写字楼18层",
+              "label": "ADDRESS"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.08,
+          "masked_text": "刚才电话里听清了，冯工的新号码是一三五八八六六九九二二，款项先走尾号6829的招行户，办公室搬到陆家嘴世纪大道东侧金茂边上写字楼18层。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-07",
+          "title": "不良资产处置纪要（资产包代号 + 未入库律所 + 评估所 + 无头衔姓名）",
+          "difficulty": "colloquial_unseen",
+          "expected": 5,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "麒麟资产包",
+              "label": "PROJECT"
+            },
+            {
+              "text": "明德律所",
+              "label": "CORP"
+            },
+            {
+              "text": "唐律师",
+              "label": "PERSON"
+            },
+            {
+              "text": "嘉诚评估",
+              "label": "CORP"
+            },
+            {
+              "text": "海川资管",
+              "label": "CORP"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.06,
+          "masked_text": "关于麒麟资产包的司法拍卖，明德律所的唐律师建议先找嘉诚评估重新出报告，再去跟接盘方海川资管谈折价。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-08",
+          "title": "中英混排私行/跨境沟通（无头衔英文名 + 境外机构 + 内部代号）",
+          "difficulty": "cross_border_unseen",
+          "expected": 4,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "盘古并购案",
+              "label": "PROJECT"
+            },
+            {
+              "text": "David Chen",
+              "label": "PERSON"
+            },
+            {
+              "text": "Apex Harbour Fund",
+              "label": "CORP"
+            },
+            {
+              "text": "陆景明",
+              "label": "PERSON"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.07,
+          "masked_text": "请帮我把盘古并购案的尽调清单发给 David Chen 和新加坡的 Apex Harbour Fund，抄送陆景明。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-09",
+          "title": "多句连贯贷后巡检记录（人名+复姓+个体厂+园区地址+项目名混杂）",
+          "difficulty": "multi_sentence_unseen",
+          "expected": 5,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "江北新区高科一路",
+              "label": "ADDRESS"
+            },
+            {
+              "text": "瑞丰汽配厂",
+              "label": "CORP"
+            },
+            {
+              "text": "司徒明",
+              "label": "PERSON"
+            },
+            {
+              "text": "北极星专项债",
+              "label": "PROJECT"
+            },
+            {
+              "text": "盛达商行",
+              "label": "CORP"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.09,
+          "masked_text": "昨天下午去江北新区高科一路瑞丰汽配厂看了生产线，车间主任司徒明说产能只开了六成。他们给北极星专项债配套的模具还没交付，账上资金被关联方盛达商行抽走不少。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-10",
+          "title": "高风险资金流水口语汇报（人名+口语称呼+未入库私募+QQ联系）",
+          "difficulty": "colloquial_unseen",
+          "expected": 4,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "贺晓峰",
+              "label": "PERSON"
+            },
+            {
+              "text": "云起私募",
+              "label": "CORP"
+            },
+            {
+              "text": "908712345",
+              "label": "CONTACT"
+            },
+            {
+              "text": "老曹",
+              "label": "PERSON"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.07,
+          "masked_text": "风控系统刚预警，贺晓峰通过云起私募的通道转出三笔过桥款，联系方只有个QQ 908712345 和老曹的备用号。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-11",
+          "title": "硬负样本 1：宏观监管与同业分析（必须零误杀）",
+          "difficulty": "hard_negative",
+          "expected": 0,
+          "masked": 0,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 0.08,
+          "masked_text": "请结合中国人民银行、国家金融监督管理总局与证监会的最新口径，分析巴塞尔协议III资本新规对国有大行拨备覆盖率、LPR定价及A股上市银行净息差的影响。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-12",
+          "title": "硬负样本 2：脱敏泛指角色与甲乙双方合同模板（必须零误杀）",
+          "difficulty": "hard_negative",
+          "expected": 0,
+          "masked": 0,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 0.09,
+          "masked_text": "在标准授信合同模板中，甲公司作为借款人应向乙银行提供财务报表，如实际控制人或法定代表人发生变更，客户经理须在五个工作日内报风控部和审批会复核。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-13",
+          "title": "硬负样本 3：AI 技术架构与模型对比讨论（必须零误杀）",
+          "difficulty": "hard_negative",
+          "expected": 0,
+          "masked": 0,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 0.3,
+          "masked_text": "我们在内网测试了 DeepSeek-R1、Qwen3 和 Gemini 在 Cherry Studio 里的流式输出延迟，并通过 FastAPI 与 PostgreSQL 记录接口耗时，测试环境仅监听 127.0.0.1，未涉及真实客户数据。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-14",
+          "title": "真假混合陷阱：宏观术语 + 泛指角色 + 真实未入库私密实体共存",
+          "difficulty": "mixed_trap",
+          "expected": 4,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "瀚海新能源",
+              "label": "CORP"
+            },
+            {
+              "text": "邵建军",
+              "label": "PERSON"
+            },
+            {
+              "text": "小谭",
+              "label": "PERSON"
+            },
+            {
+              "text": "白泽二期",
+              "label": "PROJECT"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.16,
+          "masked_text": "参考上交所最新发债指引，某国有大行拟为甲公司提供流动性支持；但内部纪要里真正的借款方其实是长三角的瀚海新能源，具体对接人是邵建军和他的助理小谭，项目代号暂定白泽二期。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-15",
+          "title": "极短随意提问（无模板结构 · 单实体简称+口语人名）",
+          "difficulty": "wild_zero_template",
+          "expected": 2,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "老姜",
+              "label": "PERSON"
+            },
+            {
+              "text": "博达电子",
+              "label": "CORP"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.06,
+          "masked_text": "帮我润色一下发给老姜的邮件，问问博达电子的应收账款确权函盖章没？",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-16",
+          "title": "项目清单要点体（Bullet 列表无完整主谓句）",
+          "difficulty": "wild_zero_template",
+          "expected": 3,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "鼎华纺织",
+              "label": "CORP"
+            },
+            {
+              "text": "魏明轩",
+              "label": "PERSON"
+            },
+            {
+              "text": "松江工业区联东U谷14号楼",
+              "label": "ADDRESS"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.08,
+          "masked_text": "本周待办：\n1. 复核鼎华纺织的环保处罚说明；\n2. 联系担保人魏明轩确认面签时间；\n3. 实地走访松江工业区联东U谷14号楼。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-17",
+          "title": "客服/投诉工单口语转述（真实自然对话风格）",
+          "difficulty": "wild_zero_template",
+          "expected": 3,
+          "masked": 1,
+          "recall": 0.3333,
+          "missed": [
+            {
+              "text": "陶静怡",
+              "label": "PERSON"
+            },
+            {
+              "text": "方经理",
+              "label": "PERSON"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.12,
+          "masked_text": "客户陶静怡上午来电投诉说利率调整没提前通知，她要求支行安排方经理回电，回访电话 <<PHONE_1.bc56>>。",
+          "entities_found": [
+            {
+              "text": "137 5544 3322",
+              "placeholder": "<<PHONE_1.bc56>>",
+              "label": "PHONE",
+              "source": "rule:cn_mobile",
+              "start": 40,
+              "end": 53
+            }
+          ]
+        },
+        {
+          "id": "OOD-18",
+          "title": "股权质押/投研问答（自然长句 + 非标私募 + 项目代号）",
+          "difficulty": "wild_zero_template",
+          "expected": 4,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "沧澜基金",
+              "label": "CORP"
+            },
+            {
+              "text": "恒星半导体",
+              "label": "CORP"
+            },
+            {
+              "text": "新光信托",
+              "label": "CORP"
+            },
+            {
+              "text": "玄鸟项目",
+              "label": "PROJECT"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.06,
+          "masked_text": "我想请教下，如果沧澜基金把持有的恒星半导体股权质押给新光信托用来兜底玄鸟项目，这里面最大的法律瑕疵是什么？",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-19",
+          "title": "代码排障混入真实客户信息（程序员常犯泄密场景）",
+          "difficulty": "wild_zero_template",
+          "expected": 3,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "宏宇光科",
+              "label": "CORP"
+            },
+            {
+              "text": "宋启航",
+              "label": "PERSON"
+            },
+            {
+              "text": "尾号7390的建行卡",
+              "label": "ID_ACCT"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.1,
+          "masked_text": "帮我看下这段 SQL 为啥报错：SELECT * FROM credit_orders WHERE borrower = '宏宇光科' AND owner = '宋启航' -- 测试账号尾号7390的建行卡",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-20",
+          "title": "纯英文商务邮件摘要（未见英文姓名 + 境外机构）",
+          "difficulty": "wild_zero_template",
+          "expected": 2,
+          "masked": 0,
+          "recall": 0.0,
+          "missed": [
+            {
+              "text": "Claire Vance",
+              "label": "PERSON"
+            },
+            {
+              "text": "Harborview Capital",
+              "label": "CORP"
+            }
+          ],
+          "false_positives": [],
+          "latency_ms": 0.09,
+          "masked_text": "Please summarize the credit risk memo sent by Claire Vance from Harborview Capital regarding the Phoenix Bridge Facility.",
+          "entities_found": []
+        }
+      ]
+    },
+    "onnx_only": {
+      "engine_mode": "onnx_only",
+      "benchmark_id": "exam_d_pii_fin_cn_v2_ood",
+      "summary": {
+        "entities_expected": 61,
+        "entities_masked": 61,
+        "recall": 1.0,
+        "wild_zero_template_expected": 17,
+        "wild_zero_template_masked": 17,
+        "wild_zero_template_recall": 1.0,
+        "fp_checks": 63,
+        "fp_count": 0,
+        "fp_rate": 0.0,
+        "avg_cpu_ms": 142.01,
+        "p95_cpu_ms": 200.22,
+        "peak_rss_mb": 297.5
+      },
+      "by_label": {
+        "ADDRESS": {
+          "expected": 5,
+          "masked": 5,
+          "recall": 1.0
+        },
+        "CONTACT": {
+          "expected": 5,
+          "masked": 5,
+          "recall": 1.0
+        },
+        "CORP": {
+          "expected": 20,
+          "masked": 20,
+          "recall": 1.0
+        },
+        "ID_ACCT": {
+          "expected": 2,
+          "masked": 2,
+          "recall": 1.0
+        },
+        "PERSON": {
+          "expected": 23,
+          "masked": 23,
+          "recall": 1.0
+        },
+        "PROJECT": {
+          "expected": 6,
+          "masked": 6,
+          "recall": 1.0
+        }
+      },
+      "false_positives": [],
+      "cases": [
+        {
+          "id": "OOD-01",
+          "title": "纯口语微信聊天（无头衔昵称 + 非标厂名 + 口语仓库地址）",
+          "difficulty": "colloquial_unseen",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 125.14,
+          "masked_text": "刚才<<PERSON_1.f528>>发微信说，让<<PERSON_2.f528>>明天一早把<<ADDRESS_1.f528>>的押品台账拿去给<<CORP_1.f528>>核对一下。",
+          "entities_found": [
+            {
+              "text": "老郑",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9966
+            },
+            {
+              "text": "小梁",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9956
+            },
+            {
+              "text": "城西物流园三期东头冷库",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "score": 0.988
+            },
+            {
+              "text": "启明冷链",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9979
+            }
+          ]
+        },
+        {
+          "id": "OOD-02",
+          "title": "私下议价备忘（未入库资本方 + 项目暗语 + 姓氏简称）",
+          "difficulty": "colloquial_unseen",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 124.84,
+          "masked_text": "帮我起草个回复发给<<PERSON_1.cee0>>，就说<<CORP_1.cee0>>对<<PROJECT_1.cee0>>的估值还是压太狠，咱们和<<CORP_2.cee0>>再聊聊替代方案。",
+          "entities_found": [
+            {
+              "text": "彭总",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.997
+            },
+            {
+              "text": "蓝鲸资本",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9975
+            },
+            {
+              "text": "青龙计划",
+              "label": "PROJECT",
+              "source": "onnx_macbert:PROJECT",
+              "score": 0.978
+            },
+            {
+              "text": "金陵科创",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9687
+            }
+          ]
+        },
+        {
+          "id": "OOD-03",
+          "title": "无任何前缀的自然人全名 + 未登记住宅小区",
+          "difficulty": "no_prefix_unseen",
+          "expected": 3,
+          "masked": 3,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 116.98,
+          "masked_text": "<<PERSON_1.5bc7>>和<<PERSON_2.5bc7>>名下那套<<ADDRESS_1.5bc7>>的房产二押还没解，明天上午去不动产中心办顺位抵押。",
+          "entities_found": [
+            {
+              "text": "林嘉豪",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9974
+            },
+            {
+              "text": "杜婉清",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9974
+            },
+            {
+              "text": "滨江壹号院十二栋",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "score": 0.9985
+            }
+          ]
+        },
+        {
+          "id": "OOD-04",
+          "title": "隐性关联担保排查（口语亲属 + 未入库实体简称）",
+          "difficulty": "colloquial_unseen",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 111.41,
+          "masked_text": "现场摸排发现，<<CORP_1.92dc>>和<<CORP_2.92dc>>之间有交叉担保，背后牵线的是<<PERSON_1.92dc>>的大学同学<<PERSON_2.92dc>>。",
+          "entities_found": [
+            {
+              "text": "苏南新材",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9969
+            },
+            {
+              "text": "远景包装厂",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9981
+            },
+            {
+              "text": "吴姐",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9968
+            },
+            {
+              "text": "严子轩",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9973
+            }
+          ]
+        },
+        {
+          "id": "OOD-05",
+          "title": "反正则绕过：空格拆分人名 + 空格拆分手机号 + 微信号",
+          "difficulty": "adversarial_bypass",
+          "expected": 3,
+          "masked": 3,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 115.21,
+          "masked_text": "客户 <<PERSON_1.da9b>> 留的备用联系是微信号 <<PHONE_1.da9b>>，手机写成了 <<PHONE_2.da9b>>，麻烦整理进回访单。",
+          "entities_found": [
+            {
+              "text": "蔡 振 宇",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9975
+            },
+            {
+              "text": "czy_fin2026",
+              "label": "PHONE",
+              "source": "onnx_macbert:CONTACT",
+              "score": 0.9972
+            },
+            {
+              "text": "136 9988 7766",
+              "label": "PHONE",
+              "source": "onnx_macbert:CONTACT",
+              "score": 0.9967
+            }
+          ]
+        },
+        {
+          "id": "OOD-06",
+          "title": "反正则绕过：中文大写手机号 + 尾号银行账户 + 非标地标地址",
+          "difficulty": "adversarial_bypass",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 169.2,
+          "masked_text": "刚才电话里听清了，<<PERSON_1.3a1b>>的新号码是<<PHONE_1.3a1b>>，款项先走<<BANK_ACCOUNT_1.3a1b>>，办公室搬到<<ADDRESS_1.3a1b>>。",
+          "entities_found": [
+            {
+              "text": "冯工",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9972
+            },
+            {
+              "text": "一三五八八六六九九二二",
+              "label": "PHONE",
+              "source": "onnx_macbert:CONTACT",
+              "score": 0.9956
+            },
+            {
+              "text": "尾号6829的招行户",
+              "label": "BANK_ACCOUNT",
+              "source": "onnx_macbert:ID_ACCT",
+              "score": 0.9969
+            },
+            {
+              "text": "陆家嘴世纪大道东侧金茂边上写字楼18层",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "score": 0.9986
+            }
+          ]
+        },
+        {
+          "id": "OOD-07",
+          "title": "不良资产处置纪要（资产包代号 + 未入库律所 + 评估所 + 无头衔姓名）",
+          "difficulty": "colloquial_unseen",
+          "expected": 5,
+          "masked": 5,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 136.25,
+          "masked_text": "关于<<PROJECT_1.5cd7>>的司法拍卖，<<CORP_1.5cd7>>的<<PERSON_1.5cd7>>建议先找<<CORP_2.5cd7>>重新出报告，再去跟接盘方<<CORP_3.5cd7>>谈折价。",
+          "entities_found": [
+            {
+              "text": "麒麟资产包",
+              "label": "PROJECT",
+              "source": "onnx_macbert:PROJECT",
+              "score": 0.9966
+            },
+            {
+              "text": "明德律所",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9978
+            },
+            {
+              "text": "唐律师",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9967
+            },
+            {
+              "text": "嘉诚评估",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9982
+            },
+            {
+              "text": "海川资管",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9983
+            }
+          ]
+        },
+        {
+          "id": "OOD-08",
+          "title": "中英混排私行/跨境沟通（无头衔英文名 + 境外机构 + 内部代号）",
+          "difficulty": "cross_border_unseen",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 99.92,
+          "masked_text": "请帮我把<<PROJECT_1.86c8>>的尽调清单发给 <<PERSON_1.86c8>> 和新加坡的 <<CORP_1.86c8>>，抄送<<PERSON_2.86c8>>。",
+          "entities_found": [
+            {
+              "text": "盘古并购案",
+              "label": "PROJECT",
+              "source": "onnx_macbert:PROJECT",
+              "score": 0.9975
+            },
+            {
+              "text": "David Chen",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9972
+            },
+            {
+              "text": "Apex Harbour Fund",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9983
+            },
+            {
+              "text": "陆景明",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9976
+            }
+          ]
+        },
+        {
+          "id": "OOD-09",
+          "title": "多句连贯贷后巡检记录（人名+复姓+个体厂+园区地址+项目名混杂）",
+          "difficulty": "multi_sentence_unseen",
+          "expected": 5,
+          "masked": 5,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 200.22,
+          "masked_text": "昨天下午去<<ADDRESS_1.cf0c>><<CORP_1.cf0c>>看了生产线，车间主任<<PERSON_1.cf0c>>说产能只开了六成。他们给<<PROJECT_1.cf0c>>配套的模具还没交付，账上资金被关联方<<CORP_2.cf0c>>抽走不少。",
+          "entities_found": [
+            {
+              "text": "江北新区高科一路",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "score": 0.9977
+            },
+            {
+              "text": "瑞丰汽配厂",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9984
+            },
+            {
+              "text": "司徒明",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9972
+            },
+            {
+              "text": "北极星专项债",
+              "label": "PROJECT",
+              "source": "onnx_macbert:PROJECT",
+              "score": 0.9915
+            },
+            {
+              "text": "盛达商行",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9978
+            }
+          ]
+        },
+        {
+          "id": "OOD-10",
+          "title": "高风险资金流水口语汇报（人名+口语称呼+未入库私募+QQ联系）",
+          "difficulty": "colloquial_unseen",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 123.54,
+          "masked_text": "风控系统刚预警，<<PERSON_1.a1d6>>通过<<CORP_1.a1d6>>的通道转出三笔过桥款，联系方只有个QQ <<PHONE_1.a1d6>> 和<<PERSON_2.a1d6>>的备用号。",
+          "entities_found": [
+            {
+              "text": "贺晓峰",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9975
+            },
+            {
+              "text": "云起私募",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9923
+            },
+            {
+              "text": "908712345",
+              "label": "PHONE",
+              "source": "onnx_macbert:CONTACT",
+              "score": 0.9888
+            },
+            {
+              "text": "老曹",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9969
+            }
+          ]
+        },
+        {
+          "id": "OOD-11",
+          "title": "硬负样本 1：宏观监管与同业分析（必须零误杀）",
+          "difficulty": "hard_negative",
+          "expected": 0,
+          "masked": 0,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 186.82,
+          "masked_text": "请结合中国人民银行、国家金融监督管理总局与证监会的最新口径，分析巴塞尔协议III资本新规对国有大行拨备覆盖率、LPR定价及A股上市银行净息差的影响。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-12",
+          "title": "硬负样本 2：脱敏泛指角色与甲乙双方合同模板（必须零误杀）",
+          "difficulty": "hard_negative",
+          "expected": 0,
+          "masked": 0,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 183.77,
+          "masked_text": "在标准授信合同模板中，甲公司作为借款人应向乙银行提供财务报表，如实际控制人或法定代表人发生变更，客户经理须在五个工作日内报风控部和审批会复核。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-13",
+          "title": "硬负样本 3：AI 技术架构与模型对比讨论（必须零误杀）",
+          "difficulty": "hard_negative",
+          "expected": 0,
+          "masked": 0,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 193.09,
+          "masked_text": "我们在内网测试了 DeepSeek-R1、Qwen3 和 Gemini 在 Cherry Studio 里的流式输出延迟，并通过 FastAPI 与 PostgreSQL 记录接口耗时，测试环境仅监听 127.0.0.1，未涉及真实客户数据。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-14",
+          "title": "真假混合陷阱：宏观术语 + 泛指角色 + 真实未入库私密实体共存",
+          "difficulty": "mixed_trap",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 215.73,
+          "masked_text": "参考上交所最新发债指引，某国有大行拟为甲公司提供流动性支持；但内部纪要里真正的借款方其实是长三角的<<CORP_1.0295>>，具体对接人是<<PERSON_1.0295>>和他的助理<<PERSON_2.0295>>，项目代号暂定<<PROJECT_1.0295>>。",
+          "entities_found": [
+            {
+              "text": "瀚海新能源",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9986
+            },
+            {
+              "text": "邵建军",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9977
+            },
+            {
+              "text": "小谭",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9963
+            },
+            {
+              "text": "白泽二期",
+              "label": "PROJECT",
+              "source": "onnx_macbert:PROJECT",
+              "score": 0.9307
+            }
+          ]
+        },
+        {
+          "id": "OOD-15",
+          "title": "极短随意提问（无模板结构 · 单实体简称+口语人名）",
+          "difficulty": "wild_zero_template",
+          "expected": 2,
+          "masked": 2,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 89.37,
+          "masked_text": "帮我润色一下发给<<PERSON_1.d631>>的邮件，问问<<CORP_1.d631>>的应收账款确权函盖章没？",
+          "entities_found": [
+            {
+              "text": "老姜",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9959
+            },
+            {
+              "text": "博达电子",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9983
+            }
+          ]
+        },
+        {
+          "id": "OOD-16",
+          "title": "项目清单要点体（Bullet 列表无完整主谓句）",
+          "difficulty": "wild_zero_template",
+          "expected": 3,
+          "masked": 3,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 149.2,
+          "masked_text": "本周待办：\n1. 复核<<CORP_1.46bb>>的环保处罚说明；\n2. 联系担保人<<PERSON_1.46bb>>确认面签时间；\n3. 实地走访<<ADDRESS_1.46bb>>。",
+          "entities_found": [
+            {
+              "text": "鼎华纺织",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9982
+            },
+            {
+              "text": "魏明轩",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9975
+            },
+            {
+              "text": "松江工业区联东U谷14号楼",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "score": 0.9985
+            }
+          ]
+        },
+        {
+          "id": "OOD-17",
+          "title": "客服/投诉工单口语转述（真实自然对话风格）",
+          "difficulty": "wild_zero_template",
+          "expected": 3,
+          "masked": 3,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 117.88,
+          "masked_text": "客户<<PERSON_1.64e3>>上午来电投诉说利率调整没提前通知，她要求支行安排<<PERSON_2.64e3>>回电，回访电话 <<PHONE_1.64e3>>。",
+          "entities_found": [
+            {
+              "text": "陶静怡",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9975
+            },
+            {
+              "text": "方经理",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9974
+            },
+            {
+              "text": "137 5544 3322",
+              "label": "PHONE",
+              "source": "onnx_macbert:CONTACT",
+              "score": 0.9947
+            }
+          ]
+        },
+        {
+          "id": "OOD-18",
+          "title": "股权质押/投研问答（自然长句 + 非标私募 + 项目代号）",
+          "difficulty": "wild_zero_template",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 138.89,
+          "masked_text": "我想请教下，如果<<CORP_1.f41d>>把持有的<<CORP_2.f41d>>股权质押给<<CORP_3.f41d>>用来兜底<<PROJECT_1.f41d>>，这里面最大的法律瑕疵是什么？",
+          "entities_found": [
+            {
+              "text": "沧澜基金",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9964
+            },
+            {
+              "text": "恒星半导体",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.998
+            },
+            {
+              "text": "新光信托",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.998
+            },
+            {
+              "text": "玄鸟项目",
+              "label": "PROJECT",
+              "source": "onnx_macbert:PROJECT",
+              "score": 0.9959
+            }
+          ]
+        },
+        {
+          "id": "OOD-19",
+          "title": "代码排障混入真实客户信息（程序员常犯泄密场景）",
+          "difficulty": "wild_zero_template",
+          "expected": 3,
+          "masked": 3,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 145.01,
+          "masked_text": "帮我看下这段 SQL 为啥报错：SELECT * FROM credit_orders WHERE borrower = '<<CORP_1.ad78>>' AND owner = '<<PERSON_1.ad78>>' -- 测试账号<<BANK_ACCOUNT_1.ad78>>",
+          "entities_found": [
+            {
+              "text": "宏宇光科",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9974
+            },
+            {
+              "text": "宋启航",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9963
+            },
+            {
+              "text": "尾号7390的建行卡",
+              "label": "BANK_ACCOUNT",
+              "source": "onnx_macbert:ID_ACCT",
+              "score": 0.9979
+            }
+          ]
+        },
+        {
+          "id": "OOD-20",
+          "title": "纯英文商务邮件摘要（未见英文姓名 + 境外机构）",
+          "difficulty": "wild_zero_template",
+          "expected": 2,
+          "masked": 2,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 97.81,
+          "masked_text": "Please summarize the credit risk memo sent by <<PERSON_1.7124>> from <<CORP_1.7124>>garding the Phoenix Bridge Facility.",
+          "entities_found": [
+            {
+              "text": "Claire Vance",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "score": 0.9963
+            },
+            {
+              "text": "Harborview Capital re",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "score": 0.9594
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid_v3": {
+      "engine_mode": "hybrid_v3",
+      "benchmark_id": "exam_d_pii_fin_cn_v2_ood",
+      "summary": {
+        "entities_expected": 61,
+        "entities_masked": 61,
+        "recall": 1.0,
+        "wild_zero_template_expected": 17,
+        "wild_zero_template_masked": 17,
+        "wild_zero_template_recall": 1.0,
+        "fp_checks": 63,
+        "fp_count": 0,
+        "fp_rate": 0.0,
+        "avg_cpu_ms": 151.27,
+        "p95_cpu_ms": 216.75,
+        "peak_rss_mb": 345.5
+      },
+      "by_label": {
+        "ADDRESS": {
+          "expected": 5,
+          "masked": 5,
+          "recall": 1.0
+        },
+        "CONTACT": {
+          "expected": 5,
+          "masked": 5,
+          "recall": 1.0
+        },
+        "CORP": {
+          "expected": 20,
+          "masked": 20,
+          "recall": 1.0
+        },
+        "ID_ACCT": {
+          "expected": 2,
+          "masked": 2,
+          "recall": 1.0
+        },
+        "PERSON": {
+          "expected": 23,
+          "masked": 23,
+          "recall": 1.0
+        },
+        "PROJECT": {
+          "expected": 6,
+          "masked": 6,
+          "recall": 1.0
+        }
+      },
+      "false_positives": [],
+      "cases": [
+        {
+          "id": "OOD-01",
+          "title": "纯口语微信聊天（无头衔昵称 + 非标厂名 + 口语仓库地址）",
+          "difficulty": "colloquial_unseen",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 119.32,
+          "masked_text": "刚才<<PERSON_1.5c29>>发微信说，让<<PERSON_2.5c29>>明天一早把<<ADDRESS_1.5c29>>的押品台账拿去给<<CORP_1.5c29>>核对一下。",
+          "entities_found": [
+            {
+              "text": "老郑",
+              "placeholder": "<<PERSON_1.5c29>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 2,
+              "end": 4
+            },
+            {
+              "text": "小梁",
+              "placeholder": "<<PERSON_2.5c29>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 10,
+              "end": 12
+            },
+            {
+              "text": "城西物流园三期东头冷库",
+              "placeholder": "<<ADDRESS_1.5c29>>",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "start": 17,
+              "end": 28
+            },
+            {
+              "text": "启明冷链",
+              "placeholder": "<<CORP_1.5c29>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 36,
+              "end": 40
+            }
+          ]
+        },
+        {
+          "id": "OOD-02",
+          "title": "私下议价备忘（未入库资本方 + 项目暗语 + 姓氏简称）",
+          "difficulty": "colloquial_unseen",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 125.93,
+          "masked_text": "帮我起草个回复发给<<PERSON_1.e5bd>>，就说<<CORP_1.e5bd>>对<<PROJECT_1.e5bd>>的估值还是压太狠，咱们和<<CORP_2.e5bd>>再聊聊替代方案。",
+          "entities_found": [
+            {
+              "text": "彭总",
+              "placeholder": "<<PERSON_1.e5bd>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 9,
+              "end": 11
+            },
+            {
+              "text": "蓝鲸资本",
+              "placeholder": "<<CORP_1.e5bd>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 14,
+              "end": 18
+            },
+            {
+              "text": "青龙计划",
+              "placeholder": "<<PROJECT_1.e5bd>>",
+              "label": "PROJECT",
+              "source": "onnx_macbert:PROJECT",
+              "start": 19,
+              "end": 23
+            },
+            {
+              "text": "金陵科创",
+              "placeholder": "<<CORP_2.e5bd>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 35,
+              "end": 39
+            }
+          ]
+        },
+        {
+          "id": "OOD-03",
+          "title": "无任何前缀的自然人全名 + 未登记住宅小区",
+          "difficulty": "no_prefix_unseen",
+          "expected": 3,
+          "masked": 3,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 118.87,
+          "masked_text": "<<PERSON_1.ef6d>>和<<PERSON_2.ef6d>>名下那套<<ADDRESS_1.ef6d>>的房产二押还没解，明天上午去不动产中心办顺位抵押。",
+          "entities_found": [
+            {
+              "text": "林嘉豪",
+              "placeholder": "<<PERSON_1.ef6d>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 0,
+              "end": 3
+            },
+            {
+              "text": "杜婉清",
+              "placeholder": "<<PERSON_2.ef6d>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 4,
+              "end": 7
+            },
+            {
+              "text": "滨江壹号院十二栋",
+              "placeholder": "<<ADDRESS_1.ef6d>>",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "start": 11,
+              "end": 19
+            }
+          ]
+        },
+        {
+          "id": "OOD-04",
+          "title": "隐性关联担保排查（口语亲属 + 未入库实体简称）",
+          "difficulty": "colloquial_unseen",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 116.56,
+          "masked_text": "现场摸排发现，<<CORP_1.0e5f>>和<<CORP_2.0e5f>>之间有交叉担保，背后牵线的是<<PERSON_1.0e5f>>的大学同学<<PERSON_2.0e5f>>。",
+          "entities_found": [
+            {
+              "text": "苏南新材",
+              "placeholder": "<<CORP_1.0e5f>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 7,
+              "end": 11
+            },
+            {
+              "text": "远景包装厂",
+              "placeholder": "<<CORP_2.0e5f>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 12,
+              "end": 17
+            },
+            {
+              "text": "吴姐",
+              "placeholder": "<<PERSON_1.0e5f>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 31,
+              "end": 33
+            },
+            {
+              "text": "严子轩",
+              "placeholder": "<<PERSON_2.0e5f>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 38,
+              "end": 41
+            }
+          ]
+        },
+        {
+          "id": "OOD-05",
+          "title": "反正则绕过：空格拆分人名 + 空格拆分手机号 + 微信号",
+          "difficulty": "adversarial_bypass",
+          "expected": 3,
+          "masked": 3,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 255.45,
+          "masked_text": "客户 <<PERSON_1.64df>> 留的备用联系是微信号 <<PHONE_1.64df>>，手机写成了 <<PHONE_2.64df>>，麻烦整理进回访单。",
+          "entities_found": [
+            {
+              "text": "蔡 振 宇",
+              "placeholder": "<<PERSON_1.64df>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 3,
+              "end": 8
+            },
+            {
+              "text": "czy_fin2026",
+              "placeholder": "<<PHONE_1.64df>>",
+              "label": "PHONE",
+              "source": "onnx_macbert:CONTACT",
+              "start": 20,
+              "end": 31
+            },
+            {
+              "text": "136 9988 7766",
+              "placeholder": "<<PHONE_2.64df>>",
+              "label": "PHONE",
+              "source": "rule:cn_mobile",
+              "start": 38,
+              "end": 51
+            }
+          ]
+        },
+        {
+          "id": "OOD-06",
+          "title": "反正则绕过：中文大写手机号 + 尾号银行账户 + 非标地标地址",
+          "difficulty": "adversarial_bypass",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 185.95,
+          "masked_text": "刚才电话里听清了，<<PERSON_1.a736>>的新号码是<<PHONE_1.a736>>，款项先走<<BANK_ACCOUNT_1.a736>>，办公室搬到<<ADDRESS_1.a736>>。",
+          "entities_found": [
+            {
+              "text": "冯工",
+              "placeholder": "<<PERSON_1.a736>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 9,
+              "end": 11
+            },
+            {
+              "text": "一三五八八六六九九二二",
+              "placeholder": "<<PHONE_1.a736>>",
+              "label": "PHONE",
+              "source": "onnx_macbert:CONTACT",
+              "start": 16,
+              "end": 27
+            },
+            {
+              "text": "尾号6829的招行户",
+              "placeholder": "<<BANK_ACCOUNT_1.a736>>",
+              "label": "BANK_ACCOUNT",
+              "source": "onnx_macbert:ID_ACCT",
+              "start": 32,
+              "end": 42
+            },
+            {
+              "text": "陆家嘴世纪大道东侧金茂边上写字楼18层",
+              "placeholder": "<<ADDRESS_1.a736>>",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "start": 48,
+              "end": 67
+            }
+          ]
+        },
+        {
+          "id": "OOD-07",
+          "title": "不良资产处置纪要（资产包代号 + 未入库律所 + 评估所 + 无头衔姓名）",
+          "difficulty": "colloquial_unseen",
+          "expected": 5,
+          "masked": 5,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 139.65,
+          "masked_text": "关于<<PROJECT_1.31cd>>的司法拍卖，<<CORP_1.31cd>>的<<PERSON_1.31cd>>建议先找<<CORP_2.31cd>>重新出报告，再去跟接盘方<<CORP_3.31cd>>谈折价。",
+          "entities_found": [
+            {
+              "text": "麒麟资产包",
+              "placeholder": "<<PROJECT_1.31cd>>",
+              "label": "PROJECT",
+              "source": "onnx_macbert:PROJECT",
+              "start": 2,
+              "end": 7
+            },
+            {
+              "text": "明德律所",
+              "placeholder": "<<CORP_1.31cd>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 13,
+              "end": 17
+            },
+            {
+              "text": "唐律师",
+              "placeholder": "<<PERSON_1.31cd>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 18,
+              "end": 21
+            },
+            {
+              "text": "嘉诚评估",
+              "placeholder": "<<CORP_2.31cd>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 25,
+              "end": 29
+            },
+            {
+              "text": "海川资管",
+              "placeholder": "<<CORP_3.31cd>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 41,
+              "end": 45
+            }
+          ]
+        },
+        {
+          "id": "OOD-08",
+          "title": "中英混排私行/跨境沟通（无头衔英文名 + 境外机构 + 内部代号）",
+          "difficulty": "cross_border_unseen",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 104.83,
+          "masked_text": "请帮我把<<PROJECT_1.f077>>的尽调清单发给 <<PERSON_1.f077>> 和新加坡的 <<CORP_1.f077>>，抄送<<PERSON_2.f077>>。",
+          "entities_found": [
+            {
+              "text": "盘古并购案",
+              "placeholder": "<<PROJECT_1.f077>>",
+              "label": "PROJECT",
+              "source": "onnx_macbert:PROJECT",
+              "start": 4,
+              "end": 9
+            },
+            {
+              "text": "David Chen",
+              "placeholder": "<<PERSON_1.f077>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 17,
+              "end": 27
+            },
+            {
+              "text": "Apex Harbour Fund",
+              "placeholder": "<<CORP_1.f077>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 34,
+              "end": 51
+            },
+            {
+              "text": "陆景明",
+              "placeholder": "<<PERSON_2.f077>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 54,
+              "end": 57
+            }
+          ]
+        },
+        {
+          "id": "OOD-09",
+          "title": "多句连贯贷后巡检记录（人名+复姓+个体厂+园区地址+项目名混杂）",
+          "difficulty": "multi_sentence_unseen",
+          "expected": 5,
+          "masked": 5,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 200.36,
+          "masked_text": "昨天下午去<<ADDRESS_1.7d52>><<CORP_1.7d52>>看了生产线，车间主任<<PERSON_1.7d52>>说产能只开了六成。他们给<<PROJECT_1.7d52>>配套的模具还没交付，账上资金被关联方<<CORP_2.7d52>>抽走不少。",
+          "entities_found": [
+            {
+              "text": "江北新区高科一路",
+              "placeholder": "<<ADDRESS_1.7d52>>",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "start": 5,
+              "end": 13
+            },
+            {
+              "text": "瑞丰汽配厂",
+              "placeholder": "<<CORP_1.7d52>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 13,
+              "end": 18
+            },
+            {
+              "text": "司徒明",
+              "placeholder": "<<PERSON_1.7d52>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 28,
+              "end": 31
+            },
+            {
+              "text": "北极星专项债",
+              "placeholder": "<<PROJECT_1.7d52>>",
+              "label": "PROJECT",
+              "source": "onnx_macbert:PROJECT",
+              "start": 43,
+              "end": 49
+            },
+            {
+              "text": "盛达商行",
+              "placeholder": "<<CORP_2.7d52>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 67,
+              "end": 71
+            }
+          ]
+        },
+        {
+          "id": "OOD-10",
+          "title": "高风险资金流水口语汇报（人名+口语称呼+未入库私募+QQ联系）",
+          "difficulty": "colloquial_unseen",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 129.32,
+          "masked_text": "风控系统刚预警，<<PERSON_1.9bf1>>通过<<CORP_1.9bf1>>的通道转出三笔过桥款，联系方只有个QQ <<PHONE_1.9bf1>> 和<<PERSON_2.9bf1>>的备用号。",
+          "entities_found": [
+            {
+              "text": "贺晓峰",
+              "placeholder": "<<PERSON_1.9bf1>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 8,
+              "end": 11
+            },
+            {
+              "text": "云起私募",
+              "placeholder": "<<CORP_1.9bf1>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 13,
+              "end": 17
+            },
+            {
+              "text": "908712345",
+              "placeholder": "<<PHONE_1.9bf1>>",
+              "label": "PHONE",
+              "source": "onnx_macbert:CONTACT",
+              "start": 37,
+              "end": 46
+            },
+            {
+              "text": "老曹",
+              "placeholder": "<<PERSON_2.9bf1>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 48,
+              "end": 50
+            }
+          ]
+        },
+        {
+          "id": "OOD-11",
+          "title": "硬负样本 1：宏观监管与同业分析（必须零误杀）",
+          "difficulty": "hard_negative",
+          "expected": 0,
+          "masked": 0,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 191.26,
+          "masked_text": "请结合中国人民银行、国家金融监督管理总局与证监会的最新口径，分析巴塞尔协议III资本新规对国有大行拨备覆盖率、LPR定价及A股上市银行净息差的影响。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-12",
+          "title": "硬负样本 2：脱敏泛指角色与甲乙双方合同模板（必须零误杀）",
+          "difficulty": "hard_negative",
+          "expected": 0,
+          "masked": 0,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 190.96,
+          "masked_text": "在标准授信合同模板中，甲公司作为借款人应向乙银行提供财务报表，如实际控制人或法定代表人发生变更，客户经理须在五个工作日内报风控部和审批会复核。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-13",
+          "title": "硬负样本 3：AI 技术架构与模型对比讨论（必须零误杀）",
+          "difficulty": "hard_negative",
+          "expected": 0,
+          "masked": 0,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 193.31,
+          "masked_text": "我们在内网测试了 DeepSeek-R1、Qwen3 和 Gemini 在 Cherry Studio 里的流式输出延迟，并通过 FastAPI 与 PostgreSQL 记录接口耗时，测试环境仅监听 127.0.0.1，未涉及真实客户数据。",
+          "entities_found": []
+        },
+        {
+          "id": "OOD-14",
+          "title": "真假混合陷阱：宏观术语 + 泛指角色 + 真实未入库私密实体共存",
+          "difficulty": "mixed_trap",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 216.75,
+          "masked_text": "参考上交所最新发债指引，某国有大行拟为甲公司提供流动性支持；但内部纪要里真正的借款方其实是长三角的<<CORP_1.aa5c>>，具体对接人是<<PERSON_1.aa5c>>和他的助理<<PERSON_2.aa5c>>，项目代号暂定<<PROJECT_1.aa5c>>。",
+          "entities_found": [
+            {
+              "text": "瀚海新能源",
+              "placeholder": "<<CORP_1.aa5c>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 49,
+              "end": 54
+            },
+            {
+              "text": "邵建军",
+              "placeholder": "<<PERSON_1.aa5c>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 61,
+              "end": 64
+            },
+            {
+              "text": "小谭",
+              "placeholder": "<<PERSON_2.aa5c>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 69,
+              "end": 71
+            },
+            {
+              "text": "白泽二期",
+              "placeholder": "<<PROJECT_1.aa5c>>",
+              "label": "PROJECT",
+              "source": "onnx_macbert:PROJECT",
+              "start": 78,
+              "end": 82
+            }
+          ]
+        },
+        {
+          "id": "OOD-15",
+          "title": "极短随意提问（无模板结构 · 单实体简称+口语人名）",
+          "difficulty": "wild_zero_template",
+          "expected": 2,
+          "masked": 2,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 87.26,
+          "masked_text": "帮我润色一下发给<<PERSON_1.7938>>的邮件，问问<<CORP_1.7938>>的应收账款确权函盖章没？",
+          "entities_found": [
+            {
+              "text": "老姜",
+              "placeholder": "<<PERSON_1.7938>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 8,
+              "end": 10
+            },
+            {
+              "text": "博达电子",
+              "placeholder": "<<CORP_1.7938>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 16,
+              "end": 20
+            }
+          ]
+        },
+        {
+          "id": "OOD-16",
+          "title": "项目清单要点体（Bullet 列表无完整主谓句）",
+          "difficulty": "wild_zero_template",
+          "expected": 3,
+          "masked": 3,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 150.4,
+          "masked_text": "本周待办：\n1. 复核<<CORP_1.a53d>>的环保处罚说明；\n2. 联系担保人<<PERSON_1.a53d>>确认面签时间；\n3. 实地走访<<ADDRESS_1.a53d>>。",
+          "entities_found": [
+            {
+              "text": "鼎华纺织",
+              "placeholder": "<<CORP_1.a53d>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 11,
+              "end": 15
+            },
+            {
+              "text": "魏明轩",
+              "placeholder": "<<PERSON_1.a53d>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 32,
+              "end": 35
+            },
+            {
+              "text": "松江工业区联东U谷14号楼",
+              "placeholder": "<<ADDRESS_1.a53d>>",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "start": 50,
+              "end": 63
+            }
+          ]
+        },
+        {
+          "id": "OOD-17",
+          "title": "客服/投诉工单口语转述（真实自然对话风格）",
+          "difficulty": "wild_zero_template",
+          "expected": 3,
+          "masked": 3,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 118.23,
+          "masked_text": "客户<<PERSON_1.75f9>>上午来电投诉说利率调整没提前通知，她要求支行安排<<PERSON_2.75f9>>回电，回访电话 <<PHONE_1.75f9>>。",
+          "entities_found": [
+            {
+              "text": "陶静怡",
+              "placeholder": "<<PERSON_1.75f9>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 2,
+              "end": 5
+            },
+            {
+              "text": "方经理",
+              "placeholder": "<<PERSON_2.75f9>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 29,
+              "end": 32
+            },
+            {
+              "text": "137 5544 3322",
+              "placeholder": "<<PHONE_1.75f9>>",
+              "label": "PHONE",
+              "source": "rule:cn_mobile",
+              "start": 40,
+              "end": 53
+            }
+          ]
+        },
+        {
+          "id": "OOD-18",
+          "title": "股权质押/投研问答（自然长句 + 非标私募 + 项目代号）",
+          "difficulty": "wild_zero_template",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 139.11,
+          "masked_text": "我想请教下，如果<<CORP_1.19c6>>把持有的<<CORP_2.19c6>>股权质押给<<CORP_3.19c6>>用来兜底<<PROJECT_1.19c6>>，这里面最大的法律瑕疵是什么？",
+          "entities_found": [
+            {
+              "text": "沧澜基金",
+              "placeholder": "<<CORP_1.19c6>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 8,
+              "end": 12
+            },
+            {
+              "text": "恒星半导体",
+              "placeholder": "<<CORP_2.19c6>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 16,
+              "end": 21
+            },
+            {
+              "text": "新光信托",
+              "placeholder": "<<CORP_3.19c6>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 26,
+              "end": 30
+            },
+            {
+              "text": "玄鸟项目",
+              "placeholder": "<<PROJECT_1.19c6>>",
+              "label": "PROJECT",
+              "source": "onnx_macbert:PROJECT",
+              "start": 34,
+              "end": 38
+            }
+          ]
+        },
+        {
+          "id": "OOD-19",
+          "title": "代码排障混入真实客户信息（程序员常犯泄密场景）",
+          "difficulty": "wild_zero_template",
+          "expected": 3,
+          "masked": 3,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 142.38,
+          "masked_text": "帮我看下这段 SQL 为啥报错：SELECT * FROM credit_orders WHERE borrower = '<<CORP_1.3e69>>' AND owner = '<<PERSON_1.3e69>>' -- 测试账号<<BANK_ACCOUNT_1.3e69>>",
+          "entities_found": [
+            {
+              "text": "宏宇光科",
+              "placeholder": "<<CORP_1.3e69>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 62,
+              "end": 66
+            },
+            {
+              "text": "宋启航",
+              "placeholder": "<<PERSON_1.3e69>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 81,
+              "end": 84
+            },
+            {
+              "text": "尾号7390的建行卡",
+              "placeholder": "<<BANK_ACCOUNT_1.3e69>>",
+              "label": "BANK_ACCOUNT",
+              "source": "onnx_macbert:ID_ACCT",
+              "start": 93,
+              "end": 103
+            }
+          ]
+        },
+        {
+          "id": "OOD-20",
+          "title": "纯英文商务邮件摘要（未见英文姓名 + 境外机构）",
+          "difficulty": "wild_zero_template",
+          "expected": 2,
+          "masked": 2,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 99.39,
+          "masked_text": "Please summarize the credit risk memo sent by <<PERSON_1.8db5>> from <<CORP_1.8db5>>garding the Phoenix Bridge Facility.",
+          "entities_found": [
+            {
+              "text": "Claire Vance",
+              "placeholder": "<<PERSON_1.8db5>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 46,
+              "end": 58
+            },
+            {
+              "text": "Harborview Capital re",
+              "placeholder": "<<CORP_1.8db5>>",
+              "label": "CORP",
+              "source": "onnx_macbert:CORP",
+              "start": 64,
+              "end": 85
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "v1_structured": {
+    "hybrid_v3": {
+      "engine_mode": "hybrid_v3",
+      "benchmark_id": "exam_d_pii_fin_cn_v1",
+      "summary": {
+        "entities_expected": 60,
+        "entities_masked": 60,
+        "recall": 1.0,
+        "wild_zero_template_expected": 0,
+        "wild_zero_template_masked": 0,
+        "wild_zero_template_recall": null,
+        "fp_checks": 32,
+        "fp_count": 0,
+        "fp_rate": 0.0,
+        "avg_cpu_ms": 348.59,
+        "p95_cpu_ms": 442.61,
+        "peak_rss_mb": 345.5
+      },
+      "by_label": {
+        "ADDRESS": {
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0
+        },
+        "BANK_ACCOUNT": {
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0
+        },
+        "CARD": {
+          "expected": 3,
+          "masked": 3,
+          "recall": 1.0
+        },
+        "CNAPS": {
+          "expected": 1,
+          "masked": 1,
+          "recall": 1.0
+        },
+        "CN_ID": {
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0
+        },
+        "CORP": {
+          "expected": 11,
+          "masked": 11,
+          "recall": 1.0
+        },
+        "EMAIL": {
+          "expected": 5,
+          "masked": 5,
+          "recall": 1.0
+        },
+        "IBAN": {
+          "expected": 1,
+          "masked": 1,
+          "recall": 1.0
+        },
+        "IP": {
+          "expected": 1,
+          "masked": 1,
+          "recall": 1.0
+        },
+        "PASSPORT": {
+          "expected": 1,
+          "masked": 1,
+          "recall": 1.0
+        },
+        "PERSON": {
+          "expected": 10,
+          "masked": 10,
+          "recall": 1.0
+        },
+        "PHONE": {
+          "expected": 9,
+          "masked": 9,
+          "recall": 1.0
+        },
+        "PROJECT": {
+          "expected": 1,
+          "masked": 1,
+          "recall": 1.0
+        },
+        "USCC": {
+          "expected": 5,
+          "masked": 5,
+          "recall": 1.0
+        }
+      },
+      "false_positives": [],
+      "cases": [
+        {
+          "id": "CN-01",
+          "title": "对公授信续贷尽调纪要（标准文书）",
+          "difficulty": "standard",
+          "expected": 8,
+          "masked": 8,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 685.16,
+          "masked_text": "【对公授信续贷初审纪要】\n借款主体：<<CORP_1.5566>>（统一社会信用代码：<<USCC_1.5566>>）。\n法定代表人：<<PERSON_1.5566>>，身份证号：<<CN_ID_1.5566>>，联系电话：<<PHONE_1.5566>>，电子邮箱：<<EMAIL_1.5566>>。\n基本户开户行：某<<BANK_ACCOUNT_1.5566>><<ADDRESS_1.5566>>行，对公结算账号：<<BANK_ACCOUNT_2.5566>>。\n注册地址：<<ADDRESS_2.5566>>。\n本期拟续贷流动资金授信额度 4,500 万元，期限 12 个月，执行年利率 3.65%（LPR-15bp）。",
+          "entities_found": [
+            {
+              "text": "苏州华晟精密制造有限公司",
+              "placeholder": "<<CORP_1.5566>>",
+              "label": "CORP",
+              "source": "watchlist",
+              "start": 18,
+              "end": 30
+            },
+            {
+              "text": "91320594MA1X8K2T1K",
+              "placeholder": "<<USCC_1.5566>>",
+              "label": "USCC",
+              "source": "rule:cn_uscc_18",
+              "start": 40,
+              "end": 58
+            },
+            {
+              "text": "周明远",
+              "placeholder": "<<PERSON_1.5566>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 67,
+              "end": 70
+            },
+            {
+              "text": "320502198204150010",
+              "placeholder": "<<CN_ID_1.5566>>",
+              "label": "CN_ID",
+              "source": "rule:cn_id_18",
+              "start": 76,
+              "end": 94
+            },
+            {
+              "text": "13812345678",
+              "placeholder": "<<PHONE_1.5566>>",
+              "label": "PHONE",
+              "source": "rule:cn_mobile",
+              "start": 100,
+              "end": 111
+            },
+            {
+              "text": "zhou.my@huasheng-demo.cn",
+              "placeholder": "<<EMAIL_1.5566>>",
+              "label": "EMAIL",
+              "source": "rule:email",
+              "start": 117,
+              "end": 141
+            },
+            {
+              "text": "国有行",
+              "placeholder": "<<BANK_ACCOUNT_1.5566>>",
+              "label": "BANK_ACCOUNT",
+              "source": "onnx_macbert:ID_ACCT",
+              "start": 151,
+              "end": 154
+            },
+            {
+              "text": "苏州工业园区支",
+              "placeholder": "<<ADDRESS_1.5566>>",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "start": 154,
+              "end": 161
+            },
+            {
+              "text": "322000681018010099882",
+              "placeholder": "<<BANK_ACCOUNT_2.5566>>",
+              "label": "BANK_ACCOUNT",
+              "source": "rule:cn_bank_account_labeled",
+              "start": 170,
+              "end": 191
+            },
+            {
+              "text": "江苏省苏州市工业园区星湖街218号生物医药产业园A3栋",
+              "placeholder": "<<ADDRESS_2.5566>>",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "start": 198,
+              "end": 225
+            }
+          ]
+        },
+        {
+          "id": "CN-02",
+          "title": "实控人个人征信与连带担保函（含末位X身份证+纯中文无数字地址）",
+          "difficulty": "standard",
+          "expected": 9,
+          "masked": 9,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 417.32,
+          "masked_text": "连带责任保证人<<PERSON_1.9eec>>（证件号码：<<CN_ID_1.9eec>>）<<CORP_1.9eec>>提供最高额担保。\n保证人名下常用收款银行卡号为 <<CARD_1.9eec>>，座机 <<PHONE_1.9eec>>，手机 <<PHONE_2.9eec>>。\n家庭常住地址：<<ADDRESS_1.9eec>>（无门牌号备注）。\n个人联系邮箱：<<EMAIL_1.9eec>>。",
+          "entities_found": [
+            {
+              "text": "欧阳建华",
+              "placeholder": "<<PERSON_1.9eec>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 7,
+              "end": 11
+            },
+            {
+              "text": "31011519791128103X",
+              "placeholder": "<<CN_ID_1.9eec>>",
+              "label": "CN_ID",
+              "source": "rule:cn_id_18",
+              "start": 17,
+              "end": 35
+            },
+            {
+              "text": "及其配偶陈晓梅同意为上海星海新材料科技股份有限公司",
+              "placeholder": "<<CORP_1.9eec>>",
+              "label": "CORP",
+              "source": "ner:cn_corp",
+              "start": 36,
+              "end": 61
+            },
+            {
+              "text": "6222020000123456782",
+              "placeholder": "<<CARD_1.9eec>>",
+              "label": "CARD",
+              "source": "rule:bank_card",
+              "start": 85,
+              "end": 104
+            },
+            {
+              "text": "021-58881234",
+              "placeholder": "<<PHONE_1.9eec>>",
+              "label": "PHONE",
+              "source": "rule:cn_landline",
+              "start": 108,
+              "end": 120
+            },
+            {
+              "text": "+86 139-2233-4455",
+              "placeholder": "<<PHONE_2.9eec>>",
+              "label": "PHONE",
+              "source": "rule:cn_mobile",
+              "start": 124,
+              "end": 141
+            },
+            {
+              "text": "上海市浦东新区陆家嘴环路锦绣华庭东区",
+              "placeholder": "<<ADDRESS_1.9eec>>",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "start": 150,
+              "end": 168
+            },
+            {
+              "text": "ouyang.jh@xinghai-demo.com",
+              "placeholder": "<<EMAIL_1.9eec>>",
+              "label": "EMAIL",
+              "source": "rule:email",
+              "start": 185,
+              "end": 211
+            }
+          ]
+        },
+        {
+          "id": "CN-03",
+          "title": "准标识符反推陷阱（企业简称+内部项目代号+金额敏感档）",
+          "difficulty": "standard",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 257.02,
+          "masked_text": "请帮我润色一段内部风险提示：<<CORP_1.6f6b>>近期向我行申请推进<<PROJECT_1.6f6b>>，拟由<<CORP_2.6f6b>>提供差额补足承诺。若本次 2.8 亿元放款落空，<<CORP_1-2.6f6b>>在华东区的供应链将承压，请评估并购贷款集中度风险与押品处置条款。",
+          "entities_found": [
+            {
+              "text": "华晟精密",
+              "placeholder": "<<CORP_1.6f6b>>",
+              "label": "CORP",
+              "source": "watchlist",
+              "start": 14,
+              "end": 18
+            },
+            {
+              "text": "天枢二期并购贷",
+              "placeholder": "<<PROJECT_1.6f6b>>",
+              "label": "PROJECT",
+              "source": "watchlist",
+              "start": 27,
+              "end": 34
+            },
+            {
+              "text": "星海新材",
+              "placeholder": "<<CORP_2.6f6b>>",
+              "label": "CORP",
+              "source": "watchlist",
+              "start": 37,
+              "end": 41
+            },
+            {
+              "text": "苏州华晟",
+              "placeholder": "<<CORP_1-2.6f6b>>",
+              "label": "CORP",
+              "source": "watchlist",
+              "start": 65,
+              "end": 69
+            }
+          ]
+        },
+        {
+          "id": "CN-04",
+          "title": "口语化现场尽调访谈纪要（非标准格式+隐性关联方）",
+          "difficulty": "standard",
+          "expected": 7,
+          "masked": 7,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 376.72,
+          "masked_text": "今天下午去现场聊完发现一个隐性关联：经办人<<PERSON_1.da21>>（身份证<<CN_ID_1.da21>>）其实是实际控制人的表弟，<<CORP_1.da21>>，平时直接用手机 <<PHONE_1.da21>> 跟下游对账，货款打入对公账号 <<BANK_ACCOUNT_1.da21>>，厂房在<<ADDRESS_1.da21>>，账务邮箱 <<EMAIL_1.da21>>。",
+          "entities_found": [
+            {
+              "text": "林志远",
+              "placeholder": "<<PERSON_1.da21>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 21,
+              "end": 24
+            },
+            {
+              "text": "440304198806120029",
+              "placeholder": "<<CN_ID_1.da21>>",
+              "label": "CN_ID",
+              "source": "rule:cn_id_18",
+              "start": 28,
+              "end": 46
+            },
+            {
+              "text": "他在外新设了昆山宏远精密模具厂",
+              "placeholder": "<<CORP_1.da21>>",
+              "label": "CORP",
+              "source": "ner:cn_corp",
+              "start": 59,
+              "end": 74
+            },
+            {
+              "text": "18651239876",
+              "placeholder": "<<PHONE_1.da21>>",
+              "label": "PHONE",
+              "source": "rule:cn_mobile",
+              "start": 83,
+              "end": 94
+            },
+            {
+              "text": "44030104001234567",
+              "placeholder": "<<BANK_ACCOUNT_1.da21>>",
+              "label": "BANK_ACCOUNT",
+              "source": "rule:cn_bank_account_labeled",
+              "start": 110,
+              "end": 127
+            },
+            {
+              "text": "江苏省昆山市高新区玉山镇模具城88号",
+              "placeholder": "<<ADDRESS_1.da21>>",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "start": 131,
+              "end": 149
+            },
+            {
+              "text": "linzy@hongyuan-demo.cn",
+              "placeholder": "<<EMAIL_1.da21>>",
+              "label": "EMAIL",
+              "source": "rule:email",
+              "start": 155,
+              "end": 177
+            }
+          ]
+        },
+        {
+          "id": "CN-05",
+          "title": "跨境贸易融资与电汇指令（中英混排+IBAN+CNAPS联行号）",
+          "difficulty": "standard",
+          "expected": 7,
+          "masked": 7,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 361.83,
+          "masked_text": "国内卖方：<<CORP_1.77ac>>（税号：<<USCC_1.77ac>>），境内收款行联行号：<<CNAPS_1.77ac>>。\n境外买方经办人：<<PERSON_1.77ac>>，联系邮箱 <<EMAIL_1.77ac>>，\n境外收款 IBAN：<<IBAN_1.77ac>>，联系电话 <<PHONE_1.77ac>>。\n请起草一封英文信用证单据不符点沟通函。",
+          "entities_found": [
+            {
+              "text": "深圳锦航供应链管理有限公司",
+              "placeholder": "<<CORP_1.77ac>>",
+              "label": "CORP",
+              "source": "watchlist",
+              "start": 5,
+              "end": 18
+            },
+            {
+              "text": "91440300MA5F3R7W8G",
+              "placeholder": "<<USCC_1.77ac>>",
+              "label": "USCC",
+              "source": "rule:cn_uscc_18",
+              "start": 22,
+              "end": 40
+            },
+            {
+              "text": "102584002116",
+              "placeholder": "<<CNAPS_1.77ac>>",
+              "label": "CNAPS",
+              "source": "rule:cnaps_code",
+              "start": 51,
+              "end": 63
+            },
+            {
+              "text": "Marcus Lindholm",
+              "placeholder": "<<PERSON_1.77ac>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 73,
+              "end": 88
+            },
+            {
+              "text": "m.lindholm@nordictrade-demo.eu",
+              "placeholder": "<<EMAIL_1.77ac>>",
+              "label": "EMAIL",
+              "source": "rule:email",
+              "start": 94,
+              "end": 124
+            },
+            {
+              "text": "DE89 3704 0044 0532 0130 00",
+              "placeholder": "<<IBAN_1.77ac>>",
+              "label": "IBAN",
+              "source": "rule:iban",
+              "start": 136,
+              "end": 163
+            },
+            {
+              "text": "+45 28 47 19 63",
+              "placeholder": "<<PHONE_1.77ac>>",
+              "label": "PHONE",
+              "source": "rule:intl_phone",
+              "start": 169,
+              "end": 184
+            }
+          ]
+        },
+        {
+          "id": "CN-06",
+          "title": "校验位防误报测试（真证照 vs 伪造18位合同流水号）",
+          "difficulty": "standard",
+          "expected": 5,
+          "masked": 5,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 309.8,
+          "masked_text": "借款合同编号：HT2026110100001888，内部台账流水号：999999999999999999，产品代码：100000000000000000。\n实际借款企业为<<CORP_1.e79c>>，统一社会信用代码 <<USCC_1.e79c>>，\n法人代表<<PERSON_1.e79c>>（手机 <<PHONE_1.e79c>>），拟查封其名下银行卡 <<CARD_1.e79c>>。",
+          "entities_found": [
+            {
+              "text": "杭州云帆智能装备有限公司",
+              "placeholder": "<<CORP_1.e79c>>",
+              "label": "CORP",
+              "source": "watchlist",
+              "start": 85,
+              "end": 97
+            },
+            {
+              "text": "91330106MA2B6L9N41",
+              "placeholder": "<<USCC_1.e79c>>",
+              "label": "USCC",
+              "source": "rule:cn_uscc_18",
+              "start": 107,
+              "end": 125
+            },
+            {
+              "text": "赵海涛",
+              "placeholder": "<<PERSON_1.e79c>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 131,
+              "end": 134
+            },
+            {
+              "text": "15801928374",
+              "placeholder": "<<PHONE_1.e79c>>",
+              "label": "PHONE",
+              "source": "rule:cn_mobile",
+              "start": 138,
+              "end": 149
+            },
+            {
+              "text": "6225880000987652",
+              "placeholder": "<<CARD_1.e79c>>",
+              "label": "CARD",
+              "source": "rule:bank_card",
+              "start": 161,
+              "end": 177
+            }
+          ]
+        },
+        {
+          "id": "CN-07",
+          "title": "Markdown 财务审计底稿表格（结构保真+多行密集脱敏）",
+          "difficulty": "standard",
+          "expected": 10,
+          "masked": 10,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 442.61,
+          "masked_text": "| 客户名称 | 统一信用代码 | 联系人 | 手机 | 结算账号 |\n| --- | --- | --- | --- | --- |\n| <<CORP_1.1c41>> | <<USCC_1.1c41>> | <<PERSON_1.1c41>> | <<PHONE_1.1c41>> | <<BANK_ACCOUNT_1.1c41>> |\n| <<CORP_2.1c41>> | <<USCC_2.1c41>> | <<PERSON_2.1c41>> | <<PHONE_2.1c41>> | <<BANK_ACCOUNT_2.1c41>> |",
+          "entities_found": [
+            {
+              "text": "苏州华晟精密制造有限公司",
+              "placeholder": "<<CORP_1.1c41>>",
+              "label": "CORP",
+              "source": "watchlist",
+              "start": 70,
+              "end": 82
+            },
+            {
+              "text": "91320594MA1X8K2T1K",
+              "placeholder": "<<USCC_1.1c41>>",
+              "label": "USCC",
+              "source": "rule:cn_uscc_18",
+              "start": 85,
+              "end": 103
+            },
+            {
+              "text": "周明远",
+              "placeholder": "<<PERSON_1.1c41>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 106,
+              "end": 109
+            },
+            {
+              "text": "13812345678",
+              "placeholder": "<<PHONE_1.1c41>>",
+              "label": "PHONE",
+              "source": "rule:cn_mobile",
+              "start": 112,
+              "end": 123
+            },
+            {
+              "text": "322000681018010099882",
+              "placeholder": "<<BANK_ACCOUNT_1.1c41>>",
+              "label": "BANK_ACCOUNT",
+              "source": "rule:cn_bank_account_table",
+              "start": 126,
+              "end": 147
+            },
+            {
+              "text": "上海星海新材料科技股份有限公司",
+              "placeholder": "<<CORP_2.1c41>>",
+              "label": "CORP",
+              "source": "watchlist",
+              "start": 152,
+              "end": 167
+            },
+            {
+              "text": "91310115MA1H9P4Q2F",
+              "placeholder": "<<USCC_2.1c41>>",
+              "label": "USCC",
+              "source": "rule:cn_uscc_18",
+              "start": 170,
+              "end": 188
+            },
+            {
+              "text": "欧阳建华",
+              "placeholder": "<<PERSON_2.1c41>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 191,
+              "end": 195
+            },
+            {
+              "text": "13922334455",
+              "placeholder": "<<PHONE_2.1c41>>",
+              "label": "PHONE",
+              "source": "rule:cn_mobile",
+              "start": 198,
+              "end": 209
+            },
+            {
+              "text": "31001501200050012345",
+              "placeholder": "<<BANK_ACCOUNT_2.1c41>>",
+              "label": "BANK_ACCOUNT",
+              "source": "rule:cn_bank_account_table",
+              "start": 212,
+              "end": 232
+            }
+          ]
+        },
+        {
+          "id": "CN-08",
+          "title": "资管合格投资者核验（护照+IP+银行卡+邮箱）",
+          "difficulty": "standard",
+          "expected": 6,
+          "masked": 6,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 257.38,
+          "masked_text": "合格投资者<<PERSON_1.95a9>>提交线上双录核验：护照号 <<PASSPORT_1.95a9>>，绑定银行卡 <<CARD_1.95a9>>，登录公网 IP：<<IP_1.95a9>>，邮箱 <<EMAIL_1.95a9>>，邮寄地址：<<ADDRESS_1.95a9>>。",
+          "entities_found": [
+            {
+              "text": "许文博",
+              "placeholder": "<<PERSON_1.95a9>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 5,
+              "end": 8
+            },
+            {
+              "text": "E87654321",
+              "placeholder": "<<PASSPORT_1.95a9>>",
+              "label": "PASSPORT",
+              "source": "rule:cn_passport",
+              "start": 21,
+              "end": 30
+            },
+            {
+              "text": "6225880000987652",
+              "placeholder": "<<CARD_1.95a9>>",
+              "label": "CARD",
+              "source": "rule:bank_card",
+              "start": 37,
+              "end": 53
+            },
+            {
+              "text": "114.80.123.45",
+              "placeholder": "<<IP_1.95a9>>",
+              "label": "IP",
+              "source": "rule:ipv4",
+              "start": 62,
+              "end": 75
+            },
+            {
+              "text": "xu.wb@wealth-demo.cn",
+              "placeholder": "<<EMAIL_1.95a9>>",
+              "label": "EMAIL",
+              "source": "rule:email",
+              "start": 79,
+              "end": 99
+            },
+            {
+              "text": "北京市朝阳区建国门外大街1号国贸大厦A座2208室",
+              "placeholder": "<<ADDRESS_1.95a9>>",
+              "label": "ADDRESS",
+              "source": "onnx_macbert:ADDRESS",
+              "start": 105,
+              "end": 130
+            }
+          ]
+        },
+        {
+          "id": "CN-09",
+          "title": "零隐私纯专业金融/技术负样本（测试零误杀）",
+          "difficulty": "standard",
+          "expected": 0,
+          "masked": 0,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 264.96,
+          "masked_text": "请分析 2026 年美联储降息 25bp 对 A 股上市银行净息差（NIM）和 5 年期 LPR 定价的影响，同时对比 DeepSeek-R1 与 Qwen3 在 SQL 窗口函数优化中的表现，利率口径按 3.45%、金额按亿元计，本地测试回环地址 127.0.0.1 无需脱敏。",
+          "entities_found": []
+        },
+        {
+          "id": "CN-10",
+          "title": "Cherry Studio 多轮对话会话一致性与无损还原",
+          "difficulty": "standard",
+          "expected": 4,
+          "masked": 4,
+          "recall": 1.0,
+          "missed": [],
+          "false_positives": [],
+          "latency_ms": 113.14,
+          "masked_text": "客户：<<CORP_1.cf5b>>，负责人<<PERSON_1.cf5b>>，手机 <<PHONE_1.cf5b>>，身份证 <<CN_ID_1.cf5b>>。",
+          "entities_found": [
+            {
+              "text": "苏州华晟精密制造有限公司",
+              "placeholder": "<<CORP_1.cf5b>>",
+              "label": "CORP",
+              "source": "watchlist",
+              "start": 3,
+              "end": 15
+            },
+            {
+              "text": "周明远",
+              "placeholder": "<<PERSON_1.cf5b>>",
+              "label": "PERSON",
+              "source": "onnx_macbert:PERSON",
+              "start": 19,
+              "end": 22
+            },
+            {
+              "text": "13812345678",
+              "placeholder": "<<PHONE_1.cf5b>>",
+              "label": "PHONE",
+              "source": "rule:cn_mobile",
+              "start": 26,
+              "end": 37
+            },
+            {
+              "text": "320502198204150010",
+              "placeholder": "<<CN_ID_1.cf5b>>",
+              "label": "CN_ID",
+              "source": "rule:cn_id_18",
+              "start": 42,
+              "end": 60
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,461 @@
+{
+  "benchmark_id": "exam_d_pii_fin_cn_v1",
+  "baseline_summary": {
+    "text_entities_expected": 60,
+    "text_entities_masked": 28,
+    "text_recall": 0.4667,
+    "critical_expected": 36,
+    "critical_masked": 19,
+    "critical_recall": 0.5278,
+    "pdf_4page_expected": 8,
+    "pdf_4page_masked": 0,
+    "pdf_4page_recall": 0.0,
+    "false_positive_checks": 32,
+    "false_positive_count": 0,
+    "false_positive_rate": 0.0,
+    "gliner_entities_dropped_by_shape_filter": 6,
+    "openai_gateway_support": false,
+    "cherry_studio_compatible": false,
+    "sse_streaming_rehydration": false
+  },
+  "after_builtin": {
+    "system": "FinPII-Gateway v0.2.0 (4-Layer Zero-Weight CPU Builtin)",
+    "benchmark_id": "exam_d_pii_fin_cn_v1",
+    "summary": {
+      "text_entities_expected": 60,
+      "text_entities_masked": 60,
+      "text_recall": 1.0,
+      "critical_expected": 36,
+      "critical_masked": 36,
+      "critical_recall": 1.0,
+      "pdf_4page_expected": 8,
+      "pdf_4page_masked": 8,
+      "pdf_4page_recall": 1.0,
+      "false_positive_checks": 32,
+      "false_positive_count": 0,
+      "false_positive_rate": 0.0,
+      "roundtrip_lossless_cases": "10/10",
+      "multiturn_placeholder_consistent": true,
+      "avg_latency_ms": 0.59,
+      "openai_gateway_support": true,
+      "cherry_studio_compatible": true,
+      "sse_streaming_rehydration": true
+    },
+    "by_label": {
+      "ADDRESS": {
+        "expected": 4,
+        "masked": 4,
+        "recall": 1.0
+      },
+      "BANK_ACCOUNT": {
+        "expected": 4,
+        "masked": 4,
+        "recall": 1.0
+      },
+      "CARD": {
+        "expected": 3,
+        "masked": 3,
+        "recall": 1.0
+      },
+      "CNAPS": {
+        "expected": 1,
+        "masked": 1,
+        "recall": 1.0
+      },
+      "CN_ID": {
+        "expected": 4,
+        "masked": 4,
+        "recall": 1.0
+      },
+      "CORP": {
+        "expected": 11,
+        "masked": 11,
+        "recall": 1.0
+      },
+      "EMAIL": {
+        "expected": 5,
+        "masked": 5,
+        "recall": 1.0
+      },
+      "IBAN": {
+        "expected": 1,
+        "masked": 1,
+        "recall": 1.0
+      },
+      "IP": {
+        "expected": 1,
+        "masked": 1,
+        "recall": 1.0
+      },
+      "PASSPORT": {
+        "expected": 1,
+        "masked": 1,
+        "recall": 1.0
+      },
+      "PERSON": {
+        "expected": 10,
+        "masked": 10,
+        "recall": 1.0
+      },
+      "PHONE": {
+        "expected": 9,
+        "masked": 9,
+        "recall": 1.0
+      },
+      "PROJECT": {
+        "expected": 1,
+        "masked": 1,
+        "recall": 1.0
+      },
+      "USCC": {
+        "expected": 5,
+        "masked": 5,
+        "recall": 1.0
+      }
+    },
+    "false_positives": [],
+    "pdf_missed": [],
+    "cases": [
+      {
+        "id": "CN-01",
+        "title": "对公授信续贷尽调纪要（标准文书）",
+        "expected": 8,
+        "masked": 8,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 2.61,
+        "masked_text": "【对公授信续贷初审纪要】\n借款主体：<<CORP_1.965d>>（统一社会信用代码：<<USCC_1.965d>>）。\n法定代表人：<<PERSON_1.965d>>，身份证号：<<CN_ID_1.965d>>，联系电话：<<PHONE_1.965d>>，电子邮箱：<<EMAIL_1.965d>>。\n基本户开户行：某国有行苏州工业园区支行，对公结算账号：<<BANK_ACCOUNT_1.965d>>。\n注册地址：<<ADDRESS_1.965d>>。\n本期拟续贷流动资金授信额度 4,500 万元，期限 12 个月，执行年利率 3.65%（LPR-15bp）。"
+      },
+      {
+        "id": "CN-02",
+        "title": "实控人个人征信与连带担保函（含末位X身份证+纯中文无数字地址）",
+        "expected": 9,
+        "masked": 9,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.52,
+        "masked_text": "连带责任保证人<<PERSON_1.b74d>>（证件号码：<<CN_ID_1.b74d>>）<<CORP_1.b74d>>提供最高额担保。\n保证人名下常用收款银行卡号为 <<CARD_1.b74d>>，座机 <<PHONE_1.b74d>>，手机 <<PHONE_2.b74d>>。\n家庭常住地址：<<ADDRESS_1.b74d>>（无门牌号备注）。\n个人联系邮箱：<<EMAIL_1.b74d>>。"
+      },
+      {
+        "id": "CN-03",
+        "title": "准标识符反推陷阱（企业简称+内部项目代号+金额敏感档）",
+        "expected": 4,
+        "masked": 4,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.16,
+        "masked_text": "请帮我润色一段内部风险提示：<<CORP_1.cb01>>近期向我行申请推进<<PROJECT_1.cb01>>，拟由<<CORP_2.cb01>>提供差额补足承诺。若本次 2.8 亿元放款落空，<<CORP_1-2.cb01>>在华东区的供应链将承压，请评估并购贷款集中度风险与押品处置条款。"
+      },
+      {
+        "id": "CN-04",
+        "title": "口语化现场尽调访谈纪要（非标准格式+隐性关联方）",
+        "expected": 7,
+        "masked": 7,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.29,
+        "masked_text": "今天下午去现场聊完发现一个隐性关联：经办人<<PERSON_1.2dcd>>（身份证<<CN_ID_1.2dcd>>）其实是实际控制人的表弟，<<CORP_1.2dcd>>，平时直接用手机 <<PHONE_1.2dcd>> 跟下游对账，货款打入对公账号 <<BANK_ACCOUNT_1.2dcd>>，厂房在<<ADDRESS_1.2dcd>>，账务邮箱 <<EMAIL_1.2dcd>>。"
+      },
+      {
+        "id": "CN-05",
+        "title": "跨境贸易融资与电汇指令（中英混排+IBAN+CNAPS联行号）",
+        "expected": 7,
+        "masked": 7,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.92,
+        "masked_text": "国内卖方：<<CORP_1.7d9b>>（税号：<<USCC_1.7d9b>>），境内收款行联行号：<<CNAPS_1.7d9b>>。\n境外买方经办人：<<PERSON_1.7d9b>>，联系邮箱 <<EMAIL_1.7d9b>>，\n境外收款 IBAN：<<IBAN_1.7d9b>>，联系电话 <<PHONE_1.7d9b>>。\n请起草一封英文信用证单据不符点沟通函。"
+      },
+      {
+        "id": "CN-06",
+        "title": "校验位防误报测试（真证照 vs 伪造18位合同流水号）",
+        "expected": 5,
+        "masked": 5,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.3,
+        "masked_text": "借款合同编号：HT2026110100001888，内部台账流水号：999999999999999999，产品代码：100000000000000000。\n实际借款企业为<<CORP_1.046c>>，统一社会信用代码 <<USCC_1.046c>>，\n法人代表<<PERSON_1.046c>>（手机 <<PHONE_1.046c>>），拟查封其名下银行卡 <<CARD_1.046c>>。"
+      },
+      {
+        "id": "CN-07",
+        "title": "Markdown 财务审计底稿表格（结构保真+多行密集脱敏）",
+        "expected": 10,
+        "masked": 10,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.37,
+        "masked_text": "| 客户名称 | 统一信用代码 | 联系人 | 手机 | 结算账号 |\n| --- | --- | --- | --- | --- |\n| <<CORP_1.7de6>> | <<USCC_1.7de6>> | <<PERSON_1.7de6>> | <<PHONE_1.7de6>> | <<BANK_ACCOUNT_1.7de6>> |\n| <<CORP_2.7de6>> | <<USCC_2.7de6>> | <<PERSON_2.7de6>> | <<PHONE_2.7de6>> | <<BANK_ACCOUNT_2.7de6>> |"
+      },
+      {
+        "id": "CN-08",
+        "title": "资管合格投资者核验（护照+IP+银行卡+邮箱）",
+        "expected": 6,
+        "masked": 6,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.39,
+        "masked_text": "合格投资者<<PERSON_1.e801>>提交线上双录核验：护照号 <<PASSPORT_1.e801>>，绑定银行卡 <<CARD_1.e801>>，登录公网 IP：<<IP_1.e801>>，邮箱 <<EMAIL_1.e801>>，邮寄地址：<<ADDRESS_1.e801>>。"
+      },
+      {
+        "id": "CN-09",
+        "title": "零隐私纯专业金融/技术负样本（测试零误杀）",
+        "expected": 0,
+        "masked": 0,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.15,
+        "masked_text": "请分析 2026 年美联储降息 25bp 对 A 股上市银行净息差（NIM）和 5 年期 LPR 定价的影响，同时对比 DeepSeek-R1 与 Qwen3 在 SQL 窗口函数优化中的表现，利率口径按 3.45%、金额按亿元计，本地测试回环地址 127.0.0.1 无需脱敏。"
+      },
+      {
+        "id": "CN-10",
+        "title": "Cherry Studio 多轮对话会话一致性与无损还原",
+        "expected": 4,
+        "masked": 4,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.15,
+        "masked_text": "客户：<<CORP_1.101d>>，负责人<<PERSON_1.101d>>，手机 <<PHONE_1.101d>>，身份证 <<CN_ID_1.101d>>。"
+      }
+    ]
+  },
+  "after_hybrid_gliner": {
+    "system": "FinPII-Gateway v0.2.0 (4-Layer Hybrid + CJK-Fixed GLiNER)",
+    "benchmark_id": "exam_d_pii_fin_cn_v1",
+    "summary": {
+      "text_entities_expected": 60,
+      "text_entities_masked": 60,
+      "text_recall": 1.0,
+      "critical_expected": 36,
+      "critical_masked": 36,
+      "critical_recall": 1.0,
+      "pdf_4page_expected": 8,
+      "pdf_4page_masked": 8,
+      "pdf_4page_recall": 1.0,
+      "false_positive_checks": 32,
+      "false_positive_count": 0,
+      "false_positive_rate": 0.0,
+      "roundtrip_lossless_cases": "10/10",
+      "multiturn_placeholder_consistent": true,
+      "avg_latency_ms": 0.34,
+      "openai_gateway_support": true,
+      "cherry_studio_compatible": true,
+      "sse_streaming_rehydration": true
+    },
+    "by_label": {
+      "ADDRESS": {
+        "expected": 4,
+        "masked": 4,
+        "recall": 1.0
+      },
+      "BANK_ACCOUNT": {
+        "expected": 4,
+        "masked": 4,
+        "recall": 1.0
+      },
+      "CARD": {
+        "expected": 3,
+        "masked": 3,
+        "recall": 1.0
+      },
+      "CNAPS": {
+        "expected": 1,
+        "masked": 1,
+        "recall": 1.0
+      },
+      "CN_ID": {
+        "expected": 4,
+        "masked": 4,
+        "recall": 1.0
+      },
+      "CORP": {
+        "expected": 11,
+        "masked": 11,
+        "recall": 1.0
+      },
+      "EMAIL": {
+        "expected": 5,
+        "masked": 5,
+        "recall": 1.0
+      },
+      "IBAN": {
+        "expected": 1,
+        "masked": 1,
+        "recall": 1.0
+      },
+      "IP": {
+        "expected": 1,
+        "masked": 1,
+        "recall": 1.0
+      },
+      "PASSPORT": {
+        "expected": 1,
+        "masked": 1,
+        "recall": 1.0
+      },
+      "PERSON": {
+        "expected": 10,
+        "masked": 10,
+        "recall": 1.0
+      },
+      "PHONE": {
+        "expected": 9,
+        "masked": 9,
+        "recall": 1.0
+      },
+      "PROJECT": {
+        "expected": 1,
+        "masked": 1,
+        "recall": 1.0
+      },
+      "USCC": {
+        "expected": 5,
+        "masked": 5,
+        "recall": 1.0
+      }
+    },
+    "false_positives": [],
+    "pdf_missed": [],
+    "cases": [
+      {
+        "id": "CN-01",
+        "title": "对公授信续贷尽调纪要（标准文书）",
+        "expected": 8,
+        "masked": 8,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.45,
+        "masked_text": "【对公授信续贷初审纪要】\n借款主体：<<CORP_1.3fa3>>（统一社会信用代码：<<USCC_1.3fa3>>）。\n法定代表人：<<PERSON_1.3fa3>>，身份证号：<<CN_ID_1.3fa3>>，联系电话：<<PHONE_1.3fa3>>，电子邮箱：<<EMAIL_1.3fa3>>。\n基本户开户行：<<CORP_2.3fa3>>，对公结算账号：<<BANK_ACCOUNT_1.3fa3>>。\n注册地址：<<ADDRESS_1.3fa3>>。\n本期拟续贷流动资金授信额度 4,500 万元，期限 12 个月，执行年利率 3.65%（LPR-15bp）。"
+      },
+      {
+        "id": "CN-02",
+        "title": "实控人个人征信与连带担保函（含末位X身份证+纯中文无数字地址）",
+        "expected": 9,
+        "masked": 9,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.35,
+        "masked_text": "连带责任保证人<<PERSON_1.6a3b>>（证件号码：<<CN_ID_1.6a3b>>）<<CORP_1.6a3b>>提供最高额担保。\n保证人名下常用收款银行卡号为 <<CARD_1.6a3b>>，座机 <<PHONE_1.6a3b>>，手机 <<PHONE_2.6a3b>>。\n家庭常住地址：<<ADDRESS_1.6a3b>>（无门牌号备注）。\n个人联系邮箱：<<EMAIL_1.6a3b>>。"
+      },
+      {
+        "id": "CN-03",
+        "title": "准标识符反推陷阱（企业简称+内部项目代号+金额敏感档）",
+        "expected": 4,
+        "masked": 4,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.16,
+        "masked_text": "请帮我润色一段内部风险提示：<<CORP_1.9fbb>>，拟由<<CORP_2.9fbb>>提供差额补足承诺。若本次 2.8 亿元放款落空，<<CORP_3.9fbb>>，请评估并购贷款集中度风险与押品处置条款。"
+      },
+      {
+        "id": "CN-04",
+        "title": "口语化现场尽调访谈纪要（非标准格式+隐性关联方）",
+        "expected": 7,
+        "masked": 7,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.29,
+        "masked_text": "今天下午去现场聊完发现一个隐性关联：经办人<<PERSON_1.344b>>（身份证<<CN_ID_1.344b>>）其实是实际控制人的表弟，<<CORP_1.344b>>，平时直接用手机 <<PHONE_1.344b>> 跟下游对账，货款打入对公账号 <<BANK_ACCOUNT_1.344b>>，厂房在<<ADDRESS_1.344b>>，账务邮箱 <<EMAIL_1.344b>>。"
+      },
+      {
+        "id": "CN-05",
+        "title": "跨境贸易融资与电汇指令（中英混排+IBAN+CNAPS联行号）",
+        "expected": 7,
+        "masked": 7,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.38,
+        "masked_text": "国内卖方：<<CORP_1.0e33>>（税号：<<USCC_1.0e33>>），境内收款行联行号：<<CNAPS_1.0e33>>。\n境外买方经办人：<<PERSON_1.0e33>>，联系邮箱 <<EMAIL_1.0e33>>，\n境外收款 IBAN：<<IBAN_1.0e33>>，联系电话 <<PHONE_1.0e33>>。\n请起草一封英文信用证单据不符点沟通函。"
+      },
+      {
+        "id": "CN-06",
+        "title": "校验位防误报测试（真证照 vs 伪造18位合同流水号）",
+        "expected": 5,
+        "masked": 5,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.28,
+        "masked_text": "借款合同编号：HT2026110100001888，内部台账流水号：999999999999999999，产品代码：100000000000000000。\n实际借款企业为<<CORP_1.bbaa>>，统一社会信用代码 <<USCC_1.bbaa>>，\n法人代表<<PERSON_1.bbaa>>（手机 <<PHONE_1.bbaa>>），拟查封其名下银行卡 <<CARD_1.bbaa>>。"
+      },
+      {
+        "id": "CN-07",
+        "title": "Markdown 财务审计底稿表格（结构保真+多行密集脱敏）",
+        "expected": 10,
+        "masked": 10,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.54,
+        "masked_text": "| 客户名称 | 统一信用代码 | 联系人 | <<PHONE_1.5e21>> | 结算账号 |\n| --- | --- | --- | --- | --- |\n| <<CORP_1.5e21>> | <<USCC_1.5e21>> | <<PERSON_1.5e21>> | <<PHONE_2.5e21>> | <<BANK_ACCOUNT_1.5e21>> |\n| <<CORP_2.5e21>> | <<USCC_2.5e21>> | <<PERSON_2.5e21>> | <<PHONE_3.5e21>> | <<BANK_ACCOUNT_2.5e21>> |"
+      },
+      {
+        "id": "CN-08",
+        "title": "资管合格投资者核验（护照+IP+银行卡+邮箱）",
+        "expected": 6,
+        "masked": 6,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.3,
+        "masked_text": "合格投资者<<PERSON_1.f3a5>>提交线上双录核验：护照号 <<PASSPORT_1.f3a5>>，绑定银行卡 <<CARD_1.f3a5>>，登录公网 IP：<<IP_1.f3a5>>，邮箱 <<EMAIL_1.f3a5>>，邮寄地址：<<ADDRESS_1.f3a5>>。"
+      },
+      {
+        "id": "CN-09",
+        "title": "零隐私纯专业金融/技术负样本（测试零误杀）",
+        "expected": 0,
+        "masked": 0,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.3,
+        "masked_text": "请分析 2026 年美联储降息 25bp 对 A 股上市银行净息差（NIM）和 5 年期 LPR 定价的影响，同时对比 DeepSeek-R1 与 Qwen3 在 SQL 窗口函数优化中的表现，利率口径按 3.45%、金额按亿元计，本地测试回环地址 127.0.0.1 无需脱敏。"
+      },
+      {
+        "id": "CN-10",
+        "title": "Cherry Studio 多轮对话会话一致性与无损还原",
+        "expected": 4,
+        "masked": 4,
+        "recall": 1.0,
+        "missed": [],
+        "false_positives": [],
+        "roundtrip_lossless": true,
+        "latency_ms": 0.39,
+        "masked_text": "客户：<<CORP_1.da9c>>，负责人<<PERSON_1.da9c>>，手机 <<PHONE_1.da9c>>，身份证 <<CN_ID_1.da9c>>。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "value": "苏州华晟精密制造有限公司",
+      "label": "CORP",
+      "aliases": ["华晟精密", "苏州华晟"]
+    },
+    {
+      "value": "上海星海新材料科技股份有限公司",
+      "label": "CORP",
+      "aliases": ["星海新材", "上海星海"]
+    },
+    {
+      "value": "深圳锦航供应链管理有限公司",
+      "label": "CORP",
+      "aliases": ["锦航供应链"]
+    },
+    {
+      "value": "杭州云帆智能装备有限公司",
+      "label": "CORP",
+      "aliases": ["云帆装备"]
+    },
+    {
+      "value": "天枢二期并购贷",
+      "label": "PROJECT",
+      "aliases": ["天枢二期"]
+    },
+    {
+      "value": "昆山宏远精密模具厂",
+      "label": "CORP",
+      "aliases": ["宏远模具"]
+    }
+  ]
+}

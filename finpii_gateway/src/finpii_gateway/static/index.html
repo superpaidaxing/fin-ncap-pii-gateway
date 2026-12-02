@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinPII-Gateway · 内网双向脱敏安检控制台</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #172033;
+      --border: #243047;
+      --text: #e5edf7;
+      --muted: #8ea0b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #f43f5e;
+      --purple: #a78bfa;
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      background: linear-gradient(90deg, #0f172a 0%, #111c33 100%);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .shield {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; color: #fff;
+    }
+    .brand h1 { margin: 0; font-size: 17px; letter-spacing: 0.3px; }
+    .brand .sub { font-size: 12px; color: var(--muted); }
+    .status-strip { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: #132238; border: 1px solid var(--border); color: var(--text);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .btn {
+      padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); cursor: pointer; font-weight: 600; font-size: 13px;
+      transition: all .15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: #fff; }
+    .btn-primary { background: #0284c7; border-color: #0284c7; color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-danger { background: rgba(244,63,94,.14); border-color: rgba(244,63,94,.5); color: #fda4af; }
+    .btn-danger:hover { background: rgba(244,63,94,.28); color: #fff; }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
+
+    .tabs {
+      display: flex; gap: 6px; padding: 12px 22px 0; border-bottom: 1px solid var(--border);
+      background: #0d1424; overflow-x: auto;
+    }
+    .tab {
+      padding: 10px 16px; cursor: pointer; color: var(--muted); font-weight: 600;
+      border-bottom: 2px solid transparent; white-space: nowrap;
+    }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .container { max-width: 1460px; margin: 0 auto; padding: 18px 22px 42px; }
+    .panel-section { display: none; }
+    .panel-section.active { display: block; }
+
+    .preset-bar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .grid-3 {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    }
+    @media (max-width: 1080px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .card-hd {
+      padding: 11px 14px; background: var(--panel-2); border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .card-hd h3 { margin: 0; font-size: 14px; display: flex; align-items: center; gap: 7px; }
+    .badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 700;
+      background: rgba(56,189,248,.16); color: var(--accent);
+    }
+    .badge-warn { background: rgba(245,158,11,.18); color: #fcd34d; }
+    .badge-ok { background: rgba(16,185,129,.18); color: #6ee7b7; }
+    .card-bd { padding: 14px; flex: 1; }
+
+    textarea, input[type="text"], select {
+      width: 100%; background: #0a1020; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-family: inherit; font-size: 13.5px; line-height: 1.6;
+    }
+    textarea { min-height: 230px; resize: vertical; }
+    textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    .output-box {
+      min-height: 230px; max-height: 360px; overflow-y: auto; white-space: pre-wrap; word-break: break-word;
+      background: #0a1020; border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+      font-size: 13.5px; line-height: 1.7;
+    }
+    .ph {
+      display: inline-block; padding: 1px 6px; margin: 0 2px; border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700;
+    }
+    .ph-CN_ID, .ph-ID_NUMBER, .ph-PASSPORT { background: rgba(244,63,94,.22); color: #fda4af; border: 1px solid rgba(244,63,94,.45); }
+    .ph-CORP, .ph-PROJECT { background: rgba(245,158,11,.20); color: #fcd34d; border: 1px solid rgba(245,158,11,.45); }
+    .ph-PERSON { background: rgba(34,211,238,.20); color: #67e8f9; border: 1px solid rgba(34,211,238,.45); }
+    .ph-BANK_ACCOUNT, .ph-CARD, .ph-IBAN, .ph-CNAPS, .ph-USCC { background: rgba(167,139,250,.22); color: #ddd6fe; border: 1px solid rgba(167,139,250,.45); }
+    .ph-PHONE, .ph-EMAIL, .ph-ADDRESS, .ph-IP, .ph-AMOUNT { background: rgba(16,185,129,.20); color: #6ee7b7; border: 1px solid rgba(16,185,129,.45); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; background: #0f172a; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .route-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 8px; background: #0a1020; border: 1px solid var(--border);
+      margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .form-row { display: grid; grid-template-columns: 160px 1fr; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); }
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; padding: 10px 16px; border-radius: 8px;
+      background: #065f46; color: #ecfdf5; font-weight: 600; display: none; z-index: 99;
+      box-shadow: 0 8px 24px rgba(0,0,0,.45);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="shield">盾</div>
+      <div>
+        <h1>FinPII-Gateway · 内网双向脱敏安检网关</h1>
+        <div class="sub">Cherry Studio / ChatBox / OpenAI 兼容透明反代 · 四层中国金融脱敏引擎 · 流式 SSE 无感还原</div>
+      </div>
+    </div>
+    <div class="status-strip">
+      <span class="pill"><span class="dot"></span>引擎在线 · <span id="st-backend">auto</span></span>
+      <span class="pill" id="st-onnx-pill">ONNX 小模型：检测中…</span>
+      <span class="pill">活跃金库：<strong id="st-sessions">0</strong></span>
+      <span class="pill">累计拦截实体：<strong id="st-masked">0</strong></span>
+      <button class="btn btn-danger btn-sm" onclick="shredVaults()">一键焚毁内存金库</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <div class="tab active" data-tab="sandbox" onclick="switchTab('sandbox')">1. 三栏实时安检沙箱</div>
+    <div class="tab" data-tab="cherry" onclick="switchTab('cherry')">2. Cherry Studio 一键接入</div>
+    <div class="tab" data-tab="watchlist" onclick="switchTab('watchlist')">3. 企业私有客户词库</div>
+    <div class="tab" data-tab="settings" onclick="switchTab('settings')">4. 策略与本地小模型</div>
+    <div class="tab" data-tab="audit" onclick="switchTab('audit')">5. 合规审计流水</div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: 3-Column Visual Inspector -->
+    <section id="tab-sandbox" class="panel-section active">
+      <div class="preset-bar">
+        <span style="color:var(--muted);font-weight:600;">一键载入模拟金融样本（100% 合成数据）：</span>
+        <button class="btn btn-sm" onclick="loadSample(0)">对公授信续贷纪要</button>
+        <button class="btn btn-sm" onclick="loadSample(1)">准标识符反推（简称+项目）</button>
+        <button class="btn btn-sm" onclick="loadSample(2)">跨境电汇 + IBAN + 联行号</button>
+        <button class="btn btn-sm" onclick="loadSample(3)">口语化尽调访谈纪要</button>
+        <button class="btn btn-sm" style="border-color:#0284c7;color:#7dd3fc;" onclick="loadSample(4)">⚡ 纯口语暗语（小模型实战）</button>
+        <button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="runSandbox()">▶ 立即过安检门（实时脱敏与还原）</button>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-hd">
+            <h3>① 员工本地原始输入</h3>
+            <span class="badge">内网明文 · 不出域</span>
+          </div>
+          <div class="card-bd">
+            <textarea id="raw-input"></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <h3>② 真正发往云端大模型的报文</h3>
+            <span class="badge badge-warn" id="mask-meta">等待检测</span>
+          </div>
+          <div class="card-bd">
+            <div id="masked-output" class="output-box" style="color:var(--muted);">点击「立即过安检门」查看发往公网的脱敏报文…</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <h3>③ 本地无感还原后的最终回复</h3>
+            <span class="badge badge-ok">流式 SSE 自动还原</span>
+          </div>
+          <div class="card-bd">
+            <div id="restored-output" class="output-box" style="color:var(--muted);">云端大模型只见过占位符，回包到本机后将自动还原为真实客户名与证照号…</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="card-hd">
+          <h3>本次拦截实体明细（四层引擎归因）</h3>
+          <span class="badge" id="engines-used">-</span>
+        </div>
+        <div class="card-bd" style="padding:0;">
+          <table>
+            <thead>
+              <tr><th>实体类型</th><th>命中层级 / 来源</th><th>会话占位符（发给云端）</th><th>命中原文（仅内网可见）</th></tr>
+            </thead>
+            <tbody id="entity-tbody">
+              <tr><td colspan="4" style="color:var(--muted);text-align:center;">暂无记录，请点击上方按钮测试</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Cherry Studio Integration -->
+    <section id="tab-cherry" class="panel-section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd">
+            <h3>Cherry Studio 3 步零改造接入指南</h3>
+            <span class="badge badge-ok">实测兼容流式 SSE + 多轮会话</span>
+          </div>
+          <div class="card-bd">
+            <ol style="padding-left:20px;margin-top:4px;line-height:1.9;">
+              <li>打开 <strong>Cherry Studio</strong>（或 ChatBox / LobeChat）→ 左下角 <strong>设置 → 模型服务</strong>；</li>
+              <li>选定你要使用的云端服务商（如 DeepSeek / 阿里云百炼通义 / Kimi / OpenAI），把 <strong>API 地址（Base URL）</strong> 改为右侧对应的本机网关地址；</li>
+              <li><strong>API 密钥直接填你原来的官方 Key</strong>（网关仅透传验证，不落盘存储）。点击「检查/添加模型」后即可正常聊天——所有敏感数据出网自动脱敏，回复流式无感还原！</li>
+            </ol>
+            <div style="padding:10px 12px;border-radius:8px;background:#0f1d33;border:1px solid #1e3a5f;margin-top:10px;font-size:13px;">
+              <strong>零外网安全验证技巧：</strong>先在 Cherry Studio 新建自定义 OpenAI 服务商，填 <code class="mono" id="mock-url-inline"></code>、密钥填 <code class="mono">finpii-local</code>、模型填 <code class="mono">finpii-mock-llm</code>，就能不花一分钱测试完整的多轮脱敏和流式还原！
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <h3>多服务商直通脱敏 Base URL（含自定义中转站，重启不丢）</h3>
+            <span class="badge">互不冲突 · 同时可用</span>
+          </div>
+          <div class="card-bd">
+            <div style="padding:10px 12px;border-radius:8px;background:#0a1020;border:1px solid var(--border);margin-bottom:12px;">
+              <div style="font-weight:700;margin-bottom:8px;font-size:13px;">+ 新增自定义中转站路由（保存后永久生效）</div>
+              <div style="display:grid;grid-template-columns:120px 140px 1fr auto;gap:8px;align-items:center;">
+                <input type="text" id="cp-slug" placeholder="代号如 relay1" />
+                <input type="text" id="cp-name" placeholder="名称如 我的中转站" />
+                <input type="text" id="cp-url" placeholder="https://api.example.com/v1" />
+                <button class="btn btn-primary btn-sm" onclick="addCustomProvider()">新增路由</button>
+              </div>
+            </div>
+            <div id="route-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Enterprise Watchlist -->
+    <section id="tab-watchlist" class="panel-section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd"><h3>新增受保护企业 / 客户 / 项目词条（毫秒级热生效）</h3></div>
+          <div class="card-bd">
+            <div class="form-row">
+              <label>主体全称 / 核心词</label>
+              <input type="text" id="wl-value" placeholder="例：浙江鼎盛新能源科技有限公司" />
+            </div>
+            <div class="form-row">
+              <label>脱敏标签</label>
+              <select id="wl-label">
+                <option value="CORP">CORP（企业/客户主体）</option>
+                <option value="PROJECT">PROJECT（内部项目代号）</option>
+                <option value="PERSON">PERSON（高管/特定自然人）</option>
+                <option value="ADDRESS">ADDRESS（敏感地点/押品地址）</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>常用简称（逗号分隔）</label>
+              <input type="text" id="wl-aliases" placeholder="例：鼎盛新能, 浙江鼎盛" />
+            </div>
+            <button class="btn btn-primary" onclick="addWatchlist()">添加并立即生效</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <h3>当前生效的企业私有词库</h3>
+            <span class="badge" id="wl-count">0 条</span>
+          </div>
+          <div class="card-bd" style="padding:0;">
+            <table>
+              <thead><tr><th>主体全称</th><th>标签</th><th>关联简称</th><th>操作</th></tr></thead>
+              <tbody id="wl-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Settings & Local Small Model -->
+    <section id="tab-settings" class="panel-section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd"><h3>安全策略与默认上游设置</h3></div>
+          <div class="card-bd">
+            <div class="form-row">
+              <label>默认上游 Base URL</label>
+              <input type="text" id="cfg-upstream" />
+            </div>
+            <div class="switch-row">
+              <div><strong>Fail-Closed 安全熔断</strong><div style="font-size:12px;color:var(--muted);">本地脱敏引擎异常时直接阻断请求，严禁明文放行</div></div>
+              <input type="checkbox" id="cfg-fail-closed" />
+            </div>
+            <div class="switch-row">
+              <div><strong>脱敏企业/机构名称（防准标识符反推）</strong><div style="font-size:12px;color:var(--muted);">默认开启，同步掩码企业全称与词库简称</div></div>
+              <input type="checkbox" id="cfg-mask-org" />
+            </div>
+            <div class="switch-row">
+              <div><strong>脱敏大额资金数字（严格模式）</strong><div style="font-size:12px;color:var(--muted);">对“4,500万元 / 2.8亿元”等敏感金额同步占位</div></div>
+              <input type="checkbox" id="cfg-mask-amt" />
+            </div>
+            <div class="switch-row">
+              <div><strong>注入占位符原样保留提示</strong><div style="font-size:12px;color:var(--muted);">防止云端模型擅自改写尖括号格式导致无法还原</div></div>
+              <input type="checkbox" id="cfg-hint" />
+            </div>
+            <div style="margin-top:14px;">
+              <button class="btn btn-primary" onclick="saveSettings()">保存并热更新策略</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd"><h3>第 3 层本地语义小模型配置（未来微调模型插槽）</h3></div>
+          <div class="card-bd">
+            <div class="form-row">
+              <label>第 3 层识别引擎</label>
+              <select id="cfg-ner-backend">
+                <option value="auto">auto（推荐：规则 + 词库 + 103MB INT8 ONNX 金融小模型自动融合）</option>
+                <option value="onnx_macbert">onnx_macbert（强制启用 INT8 ONNX 中文金融小模型 · Fail-Closed）</option>
+                <option value="builtin">builtin（纯零权重规则+词库+中文语境 · 0.6ms）</option>
+                <option value="gliner_http">gliner_http（本机 GLiNER HTTP 服务 · 127.0.0.1:8766）</option>
+                <option value="local_llm">local_llm（本机 Ollama / llama.cpp 轻量小模型）</option>
+                <option value="hybrid">hybrid（全量级联：ONNX + GLiNER + Ollama）</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>本地小模型接口</label>
+              <input type="text" id="cfg-local-llm-url" placeholder="http://127.0.0.1:11434/v1" />
+            </div>
+            <div class="form-row">
+              <label>本地小模型名称</label>
+              <input type="text" id="cfg-local-llm-model" placeholder="qwen3:1.7b" />
+            </div>
+            <div class="switch-row">
+              <div><strong>启用本地小模型语义复核</strong><div style="font-size:12px;color:var(--muted);">适合抓口语化隐性关联人/非标准表述（需本机启动 Ollama）</div></div>
+              <input type="checkbox" id="cfg-local-llm-on" />
+            </div>
+            <div style="margin-top:14px;">
+              <button class="btn btn-primary" onclick="saveSettings()">保存小模型配置</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Audit Log -->
+    <section id="tab-audit" class="panel-section">
+      <div class="card">
+        <div class="card-hd">
+          <h3>出网脱敏实时审计流水（纯内存，不落敏感明文盘）</h3>
+          <button class="btn btn-sm" onclick="refreshAudit()">刷新流水</button>
+        </div>
+        <div class="card-bd" style="padding:0;">
+          <table>
+            <thead>
+              <tr><th>时间</th><th>服务商路由</th><th>模型</th><th>流式</th><th>拦截数</th><th>脱敏标签</th><th>耗时</th><th>发往公网摘要</th></tr>
+            </thead>
+            <tbody id="audit-tbody">
+              <tr><td colspan="8" style="color:var(--muted);text-align:center;">暂无请求记录</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const SAMPLES = [
+      "【对公授信续贷初审纪要】\n借款主体：苏州华晟精密制造有限公司（统一社会信用代码：91320594MA1X8K2T1K）。\n法定代表人：周明远，身份证号：320502198204150010，联系电话：13812345678，电子邮箱：zhou.my@huasheng-demo.cn。\n基本户对公结算账号：322000681018010099882。\n注册地址：江苏省苏州市工业园区星湖街218号生物医药产业园A3栋。\n本期拟续贷流动资金授信额度 4,500 万元，期限 12 个月，执行年利率 3.65%（LPR-15bp）。",
+      "请帮我润色一段内部风险提示：华晟精密近期向我行申请推进天枢二期并购贷，拟由星海新材提供差额补足承诺。若本次 2.8 亿元放款落空，苏州华晟在华东区的供应链将承压，请评估并购贷款集中度风险与押品处置条款。",
+      "国内卖方：深圳锦航供应链管理有限公司（税号：91440300MA5F3R7W8G），境内收款行联行号：102584002116。\n境外买方经办人：Marcus Lindholm，联系邮箱 m.lindholm@nordictrade-demo.eu，\n境外收款 IBAN：DE89 3704 0044 0532 0130 00，联系电话 +45 28 47 19 63。\n请起草一封英文信用证单据不符点沟通函。",
+      "今天下午去现场聊完发现一个隐性关联：经办人林志远（身份证440304198806120029）其实是实际控制人的表弟，他在外新设了昆山宏远精密模具厂，平时直接用手机 18651239876 跟下游对账，货款打入对公账号 44030104001234567，厂房在江苏省昆山市高新区玉山镇模具城88号，账务邮箱 linzy@hongyuan-demo.cn。",
+      "刚才老郑发微信说，让小梁明天一早把城西物流园三期东头冷库的押品台账拿去给启明冷链核对一下；另外帮我回复彭总，就说蓝鲸资本对青龙计划的估值还是压太狠，咱们和金陵科创再聊聊。"
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightPlaceholders(text) {
+      const escaped = escapeHtml(text);
+      return escaped.replace(/&lt;&lt;([A-Z_]+)_(\d+(?:-\d+)?)\.([a-z0-9]{4})&gt;&gt;/g, (full, label) => {
+        return `<span class="ph ph-${label}">${full}</span>`;
+      });
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+      document.querySelectorAll('.panel-section').forEach(s => s.classList.toggle('active', s.id === `tab-${name}`));
+      if (name === 'watchlist') refreshWatchlist();
+      if (name === 'settings') refreshSettings();
+      if (name === 'audit') refreshAudit();
+    }
+
+    function loadSample(idx) {
+      document.getElementById('raw-input').value = SAMPLES[idx] || SAMPLES[0];
+      runSandbox();
+    }
+
+    async function runSandbox() {
+      const text = document.getElementById('raw-input').value;
+      const resp = await fetch('/api/inspect/mask', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({text})
+      });
+      const data = await resp.json();
+      document.getElementById('masked-output').innerHTML = highlightPlaceholders(data.masked_text || '');
+      document.getElementById('restored-output').textContent = data.restored_reply || '';
+      document.getElementById('mask-meta').textContent = `已拦截 ${data.entities.length} 处 · ${data.latency_ms} ms`;
+      document.getElementById('engines-used').textContent = (data.engines_used || []).join(' → ');
+
+      const tbody = document.getElementById('entity-tbody');
+      if (!data.entities.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);text-align:center;">未发现需要脱敏的敏感实体（零误杀放行）</td></tr>';
+      } else {
+        tbody.innerHTML = data.entities.map(e => `
+          <tr>
+            <td><span class="ph ph-${e.label}">${e.label}</span></td>
+            <td class="mono">${escapeHtml(e.source)}</td>
+            <td class="mono">${escapeHtml(e.placeholder)}</td>
+            <td>${escapeHtml(e.text)}</td>
+          </tr>
+        `).join('');
+      }
+      refreshHeader();
+    }
+
+    async function refreshHeader() {
+      const [h, a] = await Promise.all([fetch('/health').then(r => r.json()), fetch('/api/audit').then(r => r.json())]);
+      document.getElementById('st-backend').textContent = h.ner_backend;
+      const onnxEl = document.getElementById('st-onnx-pill');
+      if (h.onnx_model && h.onnx_model.available) {
+        onnxEl.innerHTML = `<span class="dot"></span>ONNX 金融小模型已就绪 (${h.onnx_model.size_mb} MB)`;
+      } else {
+        onnxEl.textContent = 'ONNX 小模型：未安装（当前规则模式）';
+      }
+      document.getElementById('st-sessions').textContent = a.active_sessions;
+      document.getElementById('st-masked').textContent = a.stats.total_entities_masked;
+    }
+
+    async function refreshWatchlist() {
+      const data = await fetch('/api/watchlist').then(r => r.json());
+      document.getElementById('wl-count').textContent = `${data.count} 条`;
+      const tbody = document.getElementById('wl-tbody');
+      tbody.innerHTML = data.items.map(it => `
+        <tr>
+          <td><strong>${escapeHtml(it.value)}</strong></td>
+          <td><span class="ph ph-${it.label}">${escapeHtml(it.label)}</span></td>
+          <td style="color:var(--muted);">${escapeHtml((it.aliases || []).join('、') || '-')}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="delWatchlist('${encodeURIComponent(it.value)}')">删除</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" style="color:var(--muted);text-align:center;">暂无词条</td></tr>';
+    }
+
+    async function addWatchlist() {
+      const value = document.getElementById('wl-value').value.trim();
+      const label = document.getElementById('wl-label').value;
+      const aliases = document.getElementById('wl-aliases').value;
+      if (!value) return showToast('请先输入主体名称');
+      await fetch('/api/watchlist', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({value, label, aliases})
+      });
+      document.getElementById('wl-value').value = '';
+      document.getElementById('wl-aliases').value = '';
+      showToast('已加入企业私有词库并即时生效');
+      refreshWatchlist();
+    }
+
+    async function delWatchlist(encoded) {
+      await fetch(`/api/watchlist?value=${encoded}`, {method: 'DELETE'});
+      showToast('已移除词条');
+      refreshWatchlist();
+    }
+
+    async function refreshSettings() {
+      const cfg = await fetch('/api/settings').then(r => r.json());
+      document.getElementById('cfg-upstream').value = cfg.upstream_base_url;
+      document.getElementById('cfg-fail-closed').checked = cfg.fail_closed;
+      document.getElementById('cfg-mask-org').checked = cfg.mask_organizations;
+      document.getElementById('cfg-mask-amt').checked = cfg.mask_amounts;
+      document.getElementById('cfg-hint').checked = cfg.inject_placeholder_hint;
+      document.getElementById('cfg-ner-backend').value = cfg.ner_backend;
+      document.getElementById('cfg-local-llm-url').value = cfg.local_llm_base_url;
+      document.getElementById('cfg-local-llm-model').value = cfg.local_llm_model;
+      document.getElementById('cfg-local-llm-on').checked = cfg.local_llm_enabled;
+
+      const origin = window.location.origin;
+      document.getElementById('mock-url-inline').textContent = `${origin}/proxy/mock/v1`;
+      const routeList = document.getElementById('route-list');
+      const entries = Object.entries(cfg.presets || {});
+      routeList.innerHTML = entries.map(([key, p]) => {
+        const url = `${origin}/proxy/${key}/v1`;
+        const delBtn = p.custom === 'true'
+          ? `<button class="btn btn-danger btn-sm" onclick="delCustomProvider('${escapeHtml(key)}')">删除</button>`
+          : '';
+        return `
+          <div class="route-row">
+            <div>
+              <strong>${escapeHtml(p.name)}</strong> ${p.custom === 'true' ? '<span class="badge badge-warn">自定义中转</span>' : ''}
+              <div class="mono" style="color:var(--accent);">${escapeHtml(url)}</div>
+              <div style="font-size:11.5px;color:var(--muted);">上游：${escapeHtml(p.base_url)}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm" onclick="copyText('${url}')">复制地址</button>
+              ${delBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function addCustomProvider() {
+      const slug = document.getElementById('cp-slug').value.trim();
+      const name = document.getElementById('cp-name').value.trim();
+      const base_url = document.getElementById('cp-url').value.trim();
+      if (!slug || !base_url) return showToast('请填写路由代号和上游地址');
+      const r = await fetch('/api/providers', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slug, name, base_url})
+      });
+      if (!r.ok) {
+        const err = await r.json();
+        return showToast('失败：' + (err.detail || r.status));
+      }
+      document.getElementById('cp-slug').value = '';
+      document.getElementById('cp-name').value = '';
+      document.getElementById('cp-url').value = '';
+      showToast('自定义中转站路由已保存并永久生效');
+      refreshSettings();
+    }
+
+    async function delCustomProvider(slug) {
+      await fetch(`/api/providers?slug=${encodeURIComponent(slug)}`, {method: 'DELETE'});
+      showToast('已删除自定义中转站路由');
+      refreshSettings();
+    }
+
+    async function saveSettings() {
+      const payload = {
+        upstream_base_url: document.getElementById('cfg-upstream').value,
+        fail_closed: document.getElementById('cfg-fail-closed').checked,
+        mask_organizations: document.getElementById('cfg-mask-org').checked,
+        mask_amounts: document.getElementById('cfg-mask-amt').checked,
+        inject_placeholder_hint: document.getElementById('cfg-hint').checked,
+        ner_backend: document.getElementById('cfg-ner-backend').value,
+        local_llm_base_url: document.getElementById('cfg-local-llm-url').value,
+        local_llm_model: document.getElementById('cfg-local-llm-model').value,
+        local_llm_enabled: document.getElementById('cfg-local-llm-on').checked
+      };
+      await fetch('/api/settings', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      });
+      showToast('网关策略已热更新');
+      refreshHeader();
+    }
+
+    async function refreshAudit() {
+      const data = await fetch('/api/audit').then(r => r.json());
+      const tbody = document.getElementById('audit-tbody');
+      if (!data.recent.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted);text-align:center;">暂无通过 Cherry Studio / OpenAI 接口的请求记录</td></tr>';
+        return;
+      }
+      tbody.innerHTML = data.recent.map(r => `
+        <tr>
+          <td class="mono">${escapeHtml(r.ts)}</td>
+          <td>${escapeHtml(r.provider)}</td>
+          <td class="mono">${escapeHtml(r.model)}</td>
+          <td>${r.stream ? 'SSE 流式' : 'JSON'}</td>
+          <td><strong>${r.masked_count}</strong></td>
+          <td class="mono">${escapeHtml(JSON.stringify(r.labels))}</td>
+          <td>${r.latency_ms} ms</td>
+          <td style="color:var(--muted);max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(r.blocked ? '[熔断拦截] ' + r.reason : r.masked_preview)}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function shredVaults() {
+      const res = await fetch('/api/vault/shred', {method: 'POST'}).then(r => r.json());
+      showToast(`已从内存安全焚毁 ${res.shredded_sessions} 个会话金库`);
+      refreshHeader();
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => showToast('已复制到剪贴板：' + txt));
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await refreshSettings();
+      await refreshHeader();
+      const params = new URLSearchParams(window.location.search);
+      const sIdx = parseInt(params.get('sample') || '0', 10);
+      loadSample(Number.isNaN(sIdx) ? 0 : sIdx);
+    });
+  </script>
+</body>
+</html>

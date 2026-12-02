@@ -1,0 +1,18 @@
+services:
+  finpii-gateway:
+    build: .
+    container_name: finpii-gateway
+    ports:
+      - "127.0.0.1:8788:8788"
+    environment:
+      - FINPII_HOST=0.0.0.0
+      - FINPII_PORT=8788
+      - FINPII_UPSTREAM_BASE_URL=${FINPII_UPSTREAM_BASE_URL:-https://api.deepseek.com/v1}
+      - FINPII_UPSTREAM_API_KEY=${FINPII_UPSTREAM_API_KEY:-}
+      - FINPII_NER_BACKEND=${FINPII_NER_BACKEND:-builtin}
+      - FINPII_LOCAL_LLM_ENABLED=${FINPII_LOCAL_LLM_ENABLED:-false}
+      - FINPII_LOCAL_LLM_URL=${FINPII_LOCAL_LLM_URL:-http://host.docker.internal:11434/v1}
+      - FINPII_LOCAL_LLM_MODEL=${FINPII_LOCAL_LLM_MODEL:-qwen3:1.7b}
+    volumes:
+      - ./config:/app/config
+    restart: unless-stopped

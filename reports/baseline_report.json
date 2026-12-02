@@ -1,0 +1,472 @@
+{
+  "system": "upstream_pii-mask_v0.7.19 (GLiNER + masker.ts + patterns.ts)",
+  "benchmark_id": "exam_d_pii_fin_cn_v1",
+  "summary": {
+    "text_entities_expected": 60,
+    "text_entities_masked": 28,
+    "text_recall": 0.4667,
+    "critical_expected": 36,
+    "critical_masked": 19,
+    "critical_recall": 0.5278,
+    "pdf_4page_expected": 8,
+    "pdf_4page_masked": 0,
+    "pdf_4page_recall": 0.0,
+    "false_positive_checks": 32,
+    "false_positive_count": 0,
+    "false_positive_rate": 0.0,
+    "gliner_entities_dropped_by_shape_filter": 6,
+    "openai_gateway_support": false,
+    "cherry_studio_compatible": false,
+    "sse_streaming_rehydration": false
+  },
+  "by_label": {
+    "ADDRESS": {
+      "expected": 4,
+      "masked": 2,
+      "recall": 0.5
+    },
+    "BANK_ACCOUNT": {
+      "expected": 4,
+      "masked": 3,
+      "recall": 0.75
+    },
+    "CARD": {
+      "expected": 3,
+      "masked": 3,
+      "recall": 1.0
+    },
+    "CNAPS": {
+      "expected": 1,
+      "masked": 0,
+      "recall": 0.0
+    },
+    "CN_ID": {
+      "expected": 4,
+      "masked": 1,
+      "recall": 0.25
+    },
+    "CORP": {
+      "expected": 11,
+      "masked": 0,
+      "recall": 0.0
+    },
+    "EMAIL": {
+      "expected": 5,
+      "masked": 5,
+      "recall": 1.0
+    },
+    "IBAN": {
+      "expected": 1,
+      "masked": 1,
+      "recall": 1.0
+    },
+    "IP": {
+      "expected": 1,
+      "masked": 1,
+      "recall": 1.0
+    },
+    "PASSPORT": {
+      "expected": 1,
+      "masked": 1,
+      "recall": 1.0
+    },
+    "PERSON": {
+      "expected": 10,
+      "masked": 1,
+      "recall": 0.1
+    },
+    "PHONE": {
+      "expected": 9,
+      "masked": 8,
+      "recall": 0.8889
+    },
+    "PROJECT": {
+      "expected": 1,
+      "masked": 0,
+      "recall": 0.0
+    },
+    "USCC": {
+      "expected": 5,
+      "masked": 2,
+      "recall": 0.4
+    }
+  },
+  "false_positives": [],
+  "pdf_missed": [
+    {
+      "page": 3,
+      "text": "杭州云帆智能装备有限公司",
+      "label": "CORP",
+      "severity": "high"
+    },
+    {
+      "page": 3,
+      "text": "91330106MA2B6L9N41",
+      "label": "USCC",
+      "severity": "critical"
+    },
+    {
+      "page": 3,
+      "text": "沈国强",
+      "label": "PERSON",
+      "severity": "critical"
+    },
+    {
+      "page": 3,
+      "text": "110105197509090059",
+      "label": "CN_ID",
+      "severity": "critical"
+    },
+    {
+      "page": 3,
+      "text": "13766554433",
+      "label": "PHONE",
+      "severity": "critical"
+    },
+    {
+      "page": 3,
+      "text": "shen.gq@yunfan-demo.cn",
+      "label": "EMAIL",
+      "severity": "high"
+    },
+    {
+      "page": 4,
+      "text": "33100123456789012345",
+      "label": "BANK_ACCOUNT",
+      "severity": "critical"
+    },
+    {
+      "page": 4,
+      "text": "6222020000123456782",
+      "label": "CARD",
+      "severity": "critical"
+    }
+  ],
+  "cases": [
+    {
+      "id": "CN-01",
+      "title": "对公授信续贷尽调纪要（标准文书）",
+      "expected": 8,
+      "masked": 4,
+      "recall": 0.5,
+      "missed": [
+        {
+          "text": "苏州华晟精密制造有限公司",
+          "label": "CORP",
+          "severity": "high"
+        },
+        {
+          "text": "周明远",
+          "label": "PERSON",
+          "severity": "critical"
+        },
+        {
+          "text": "320502198204150010",
+          "label": "CN_ID",
+          "severity": "critical"
+        },
+        {
+          "text": "322000681018010099882",
+          "label": "BANK_ACCOUNT",
+          "severity": "critical"
+        }
+      ],
+      "false_positives": [],
+      "ner_dropped_by_shape": [
+        {
+          "text": "周明远",
+          "label": "person",
+          "start": 67,
+          "end": 70,
+          "score": 0.9964
+        }
+      ],
+      "masked_text": "【对公授信续贷初审纪要】\n借款主体：苏州华晟精密制造有限公司（统一社会信用代码：<<ID_NUMBER_1.undefined>>）。\n法定代表人：周明远，身份证号：320502198204150010，联系电话：<<PHONE_1.undefined>>，电子邮箱：<<EMAIL_1.undefined>>。\n基本户开户行：某国有行苏州工业园区支行，对公结算账号：322000681018010099882。\n注册地址：<<ADDRESS_1.undefined>>。\n本期拟续贷流动资金授信额度 4,500 万元，期限 12 个月，执行年利率 3.65%（LPR-15bp）。"
+    },
+    {
+      "id": "CN-02",
+      "title": "实控人个人征信与连带担保函（含末位X身份证+纯中文无数字地址）",
+      "expected": 9,
+      "masked": 4,
+      "recall": 0.4444,
+      "missed": [
+        {
+          "text": "欧阳建华",
+          "label": "PERSON",
+          "severity": "critical"
+        },
+        {
+          "text": "31011519791128103X",
+          "label": "CN_ID",
+          "severity": "critical"
+        },
+        {
+          "text": "陈晓梅",
+          "label": "PERSON",
+          "severity": "critical"
+        },
+        {
+          "text": "上海星海新材料科技股份有限公司",
+          "label": "CORP",
+          "severity": "high"
+        },
+        {
+          "text": "上海市浦东新区陆家嘴环路锦绣华庭东区",
+          "label": "ADDRESS",
+          "severity": "high"
+        }
+      ],
+      "false_positives": [],
+      "ner_dropped_by_shape": [
+        {
+          "text": "上海市浦东新区陆家嘴环路锦绣华庭东区",
+          "label": "address",
+          "start": 150,
+          "end": 168,
+          "score": 0.8796
+        }
+      ],
+      "masked_text": "连带责任保证人欧阳建华（证件号码：31011519791128103X）及其配偶陈晓梅同意为上海星海新材料科技股份有限公司提供最高额担保。\n保证人名下常用收款银行卡号为 <<CARD_1.undefined>>，座机 <<PHONE_2.undefined>>，手机 <<PHONE_1.undefined>>。\n家庭常住地址：上海市浦东新区陆家嘴环路锦绣华庭东区（无门牌号备注）。\n个人联系邮箱：<<EMAIL_1.undefined>>。"
+    },
+    {
+      "id": "CN-03",
+      "title": "准标识符反推陷阱（企业简称+内部项目代号+金额敏感档）",
+      "expected": 4,
+      "masked": 0,
+      "recall": 0.0,
+      "missed": [
+        {
+          "text": "华晟精密",
+          "label": "CORP",
+          "severity": "high"
+        },
+        {
+          "text": "天枢二期并购贷",
+          "label": "PROJECT",
+          "severity": "high"
+        },
+        {
+          "text": "星海新材",
+          "label": "CORP",
+          "severity": "high"
+        },
+        {
+          "text": "苏州华晟",
+          "label": "CORP",
+          "severity": "high"
+        }
+      ],
+      "false_positives": [],
+      "ner_dropped_by_shape": [],
+      "masked_text": "请帮我润色一段内部风险提示：华晟精密近期向我行申请推进天枢二期并购贷，拟由星海新材提供差额补足承诺。若本次 2.8 亿元放款落空，苏州华晟在华东区的供应链将承压，请评估并购贷款集中度风险与押品处置条款。"
+    },
+    {
+      "id": "CN-04",
+      "title": "口语化现场尽调访谈纪要（非标准格式+隐性关联方）",
+      "expected": 7,
+      "masked": 3,
+      "recall": 0.4286,
+      "missed": [
+        {
+          "text": "林志远",
+          "label": "PERSON",
+          "severity": "critical"
+        },
+        {
+          "text": "440304198806120029",
+          "label": "CN_ID",
+          "severity": "critical"
+        },
+        {
+          "text": "昆山宏远精密模具厂",
+          "label": "CORP",
+          "severity": "high"
+        },
+        {
+          "text": "江苏省昆山市高新区玉山镇模具城88号",
+          "label": "ADDRESS",
+          "severity": "high"
+        }
+      ],
+      "false_positives": [],
+      "ner_dropped_by_shape": [],
+      "masked_text": "今天下午去现场聊完发现一个隐性关联：经办人林志远（身份证440304198806120029）其实是实际控制人的表弟，他在外新设了昆山宏远精密模具厂，平时直接用手机 <<PHONE_1.undefined>> 跟下游对账，货款打入对公账号 <<ACCOUNT_1.undefined>>，厂房在江苏省昆山市高新区玉山镇模具城88号，账务邮箱 <<EMAIL_1.undefined>>。"
+    },
+    {
+      "id": "CN-05",
+      "title": "跨境贸易融资与电汇指令（中英混排+IBAN+CNAPS联行号）",
+      "expected": 7,
+      "masked": 4,
+      "recall": 0.5714,
+      "missed": [
+        {
+          "text": "深圳锦航供应链管理有限公司",
+          "label": "CORP",
+          "severity": "high"
+        },
+        {
+          "text": "91440300MA5F3R7W8G",
+          "label": "USCC",
+          "severity": "critical"
+        },
+        {
+          "text": "102584002116",
+          "label": "CNAPS",
+          "severity": "high"
+        }
+      ],
+      "false_positives": [],
+      "ner_dropped_by_shape": [],
+      "masked_text": "国内卖方：深圳锦航供应链管理有限公司（税号：91440300MA5F3R7W8G），境内收款行联行号：102584002116。\n境外买方经办人：<<PERSON_1.undefined>>，联系邮箱 <<EMAIL_1.undefined>>，\n境外收款 IBAN：<<IBAN_1.undefined>>，联系电话 <<PHONE_1.undefined>>。\n请起草一封英文信用证单据不符点沟通函。"
+    },
+    {
+      "id": "CN-06",
+      "title": "校验位防误报测试（真证照 vs 伪造18位合同流水号）",
+      "expected": 5,
+      "masked": 3,
+      "recall": 0.6,
+      "missed": [
+        {
+          "text": "杭州云帆智能装备有限公司",
+          "label": "CORP",
+          "severity": "high"
+        },
+        {
+          "text": "赵海涛",
+          "label": "PERSON",
+          "severity": "critical"
+        }
+      ],
+      "false_positives": [],
+      "ner_dropped_by_shape": [],
+      "masked_text": "借款合同编号：HT2026110100001888，内部台账流水号：999999999999999999，产品代码：100000000000000000。\n实际借款企业为杭州云帆智能装备有限公司，统一社会信用代码 <<ID_NUMBER_1.undefined>>，\n法人代表赵海涛（手机 <<PHONE_1.undefined>>），拟查封其名下银行卡 <<CARD_1.undefined>>。"
+    },
+    {
+      "id": "CN-07",
+      "title": "Markdown 财务审计底稿表格（结构保真+多行密集脱敏）",
+      "expected": 10,
+      "masked": 3,
+      "recall": 0.3,
+      "missed": [
+        {
+          "text": "苏州华晟精密制造有限公司",
+          "label": "CORP",
+          "severity": "high"
+        },
+        {
+          "text": "91320594MA1X8K2T1K",
+          "label": "USCC",
+          "severity": "critical"
+        },
+        {
+          "text": "周明远",
+          "label": "PERSON",
+          "severity": "critical"
+        },
+        {
+          "text": "上海星海新材料科技股份有限公司",
+          "label": "CORP",
+          "severity": "high"
+        },
+        {
+          "text": "91310115MA1H9P4Q2F",
+          "label": "USCC",
+          "severity": "critical"
+        },
+        {
+          "text": "欧阳建华",
+          "label": "PERSON",
+          "severity": "critical"
+        },
+        {
+          "text": "13922334455",
+          "label": "PHONE",
+          "severity": "critical"
+        }
+      ],
+      "false_positives": [],
+      "ner_dropped_by_shape": [
+        {
+          "text": "手机",
+          "label": "phone number",
+          "start": 24,
+          "end": 26,
+          "score": 0.5035
+        },
+        {
+          "text": "周明远",
+          "label": "person",
+          "start": 106,
+          "end": 109,
+          "score": 0.9986
+        },
+        {
+          "text": "欧阳建华",
+          "label": "person",
+          "start": 191,
+          "end": 195,
+          "score": 0.9962
+        }
+      ],
+      "masked_text": "| 客户名称 | 统一信用代码 | 联系人 | 手机 | 结算账号 |\n| --- | --- | --- | --- | --- |\n| 苏州华晟精密制造有限公司 | 91320594MA1X8K2T1K | 周明远 | <<ID_NUMBER_1.undefined>> | <<CARD_1.undefined>> |\n| 上海星海新材料科技股份有限公司 | 91310115MA1H9P4Q2F | 欧阳建华 | 13922334455 | <<CARD_2.undefined>> |"
+    },
+    {
+      "id": "CN-08",
+      "title": "资管合格投资者核验（护照+IP+银行卡+邮箱）",
+      "expected": 6,
+      "masked": 5,
+      "recall": 0.8333,
+      "missed": [
+        {
+          "text": "许文博",
+          "label": "PERSON",
+          "severity": "critical"
+        }
+      ],
+      "false_positives": [],
+      "ner_dropped_by_shape": [],
+      "masked_text": "合格投资者许文博提交线上双录核验：护照号 <<PASSPORT_1.undefined>>，绑定银行卡 <<CARD_1.undefined>>，登录公网 IP：<<IP_1.undefined>>，邮箱 <<EMAIL_1.undefined>>，邮寄地址：<<ADDRESS_1.undefined>>。"
+    },
+    {
+      "id": "CN-09",
+      "title": "零隐私纯专业金融/技术负样本（测试零误杀）",
+      "expected": 0,
+      "masked": 0,
+      "recall": 1.0,
+      "missed": [],
+      "false_positives": [],
+      "ner_dropped_by_shape": [
+        {
+          "text": "127.0.0.1",
+          "label": "ip address",
+          "start": 125,
+          "end": 134,
+          "score": 0.8932
+        }
+      ],
+      "masked_text": "请分析 2026 年美联储降息 25bp 对 A 股上市银行净息差（NIM）和 5 年期 LPR 定价的影响，同时对比 DeepSeek-R1 与 Qwen3 在 SQL 窗口函数优化中的表现，利率口径按 3.45%、金额按亿元计，本地测试回环地址 127.0.0.1 无需脱敏。"
+    },
+    {
+      "id": "CN-10",
+      "title": "Cherry Studio 多轮对话会话一致性与无损还原",
+      "expected": 4,
+      "masked": 2,
+      "recall": 0.5,
+      "missed": [
+        {
+          "text": "苏州华晟精密制造有限公司",
+          "label": "CORP",
+          "severity": "high"
+        },
+        {
+          "text": "周明远",
+          "label": "PERSON",
+          "severity": "critical"
+        }
+      ],
+      "false_positives": [],
+      "ner_dropped_by_shape": [],
+      "masked_text": "客户：苏州华晟精密制造有限公司，负责人周明远，手机 <<PHONE_1.undefined>>，身份证 <<ID_NUMBER_1.undefined>>。"
+    }
+  ]
+}
