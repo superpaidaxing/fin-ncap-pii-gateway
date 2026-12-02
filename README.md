@@ -4,7 +4,9 @@
 > 本仓库完整公开 Fin-NCAP 002 期从**原版开源项目拆解翻车 → 扒源码找 5 个致命病根 → 微调 146 MB 中文金融 INT8 ONNX 小模型 → 升级为 Cherry Studio 通用双向脱敏反代网关 → 线上 Web 沙箱落地**的全部源码、冻结考卷、训练脚本、实测报告与便携安装指南。
 
 - **在线体验沙箱（无需本地安装，支持 MiniMax / DeepSeek 双向脱敏实测与实时抓包控制台）**：[https://seekingdao.com/tasks/pii-sandbox](https://seekingdao.com/tasks/pii-sandbox)
-- **开箱即用完整包（含 146 MB INT8 ONNX 小模型 + Windows 一键启动）**：见本仓库 [Releases (`v0.3.0`)](https://github.com/superpaidaxing/fin-ncap-pii-gateway/releases) 或国内免登录夸克网盘分享（链接见下方）。
+- **开箱即用完整包（含 146 MB INT8 ONNX 小模型 + Windows 一键启动）**：
+  - GitHub Releases：[v0.3.0 便携包直下](https://github.com/superpaidaxing/fin-ncap-pii-gateway/releases/tag/v0.3.0)
+  - 夸克网盘免登录永久分享（免提取码，国内极速下载）：[https://pan.quark.cn/s/6c9046af6292](https://pan.quark.cn/s/6c9046af6292)
 
 ---
 
